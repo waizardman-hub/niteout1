@@ -1,4 +1,3 @@
-
 import { useState, useRef } from 'react'
 import { 
   FiShare2, 
@@ -17,7 +16,12 @@ const sampleVideos = [
     location: "Sky Lounge",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     poster: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=700&fit=crop",
-    description: "Experience smooth jazz under the stars with craft cocktails and city views"
+    description: "Experience smooth jazz under the stars with craft cocktails and city views",
+    cost: "$20",
+    eventImages: [
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=400&h=300&fit=crop"
+    ]
   },
   {
     id: 2,
@@ -25,7 +29,12 @@ const sampleVideos = [
     location: "Central Park",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
     poster: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=700&fit=crop",
-    description: "Over 20 food trucks featuring international cuisine from around the world"
+    description: "Over 20 food trucks featuring international cuisine from around the world",
+    cost: "Free",
+    eventImages: [
+      "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1551782450-a2132b4ba212?w=400&h=300&fit=crop"
+    ]
   },
   {
     id: 3,
@@ -33,7 +42,12 @@ const sampleVideos = [
     location: "Modern Art Museum",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     poster: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=700&fit=crop",
-    description: "Contemporary art exhibition with wine reception and artist meet & greet"
+    description: "Contemporary art exhibition with wine reception and artist meet & greet",
+    cost: "$15",
+    eventImages: [
+      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1454165804606-c3d533b1Feature?w=400&h=300&fit=crop"
+    ]
   }
 ]
 
@@ -43,6 +57,7 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isBookmarked, setIsBookmarked] = useState(false)
   const videoRef = useRef(null)
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const currentVideo = sampleVideos[currentVideoIndex]
 
@@ -85,6 +100,7 @@ export default function App() {
     setCurrentVideoIndex((prevIndex) => 
       prevIndex === sampleVideos.length - 1 ? 0 : prevIndex + 1
     )
+    setCurrentImageIndex(0) // Reset image index when video changes
     setIsPlaying(false)
   }
 
@@ -92,8 +108,21 @@ export default function App() {
     setCurrentVideoIndex((prevIndex) => 
       prevIndex === 0 ? sampleVideos.length - 1 : prevIndex - 1
     )
+    setCurrentImageIndex(0) // Reset image index when video changes
     setIsPlaying(false)
   }
+
+  const nextImage = () => {
+    setCurrentImageIndex((prevIndex) =>
+      prevIndex === currentVideo.eventImages.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prevIndex) =>
+      prevIndex === 0 ? currentVideo.eventImages.length - 1 : prevIndex - 1
+    );
+  };
 
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col">
@@ -174,21 +203,50 @@ export default function App() {
             {/* Bottom Info */}
             <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
               <div className="text-white">
-                <h3 className="text-lg font-semibold mb-1">{currentVideo.title}</h3>
-                <p className="text-gray-300 text-sm mb-2 flex items-center">
-                  <span className="mr-1">📍</span>
-                  {currentVideo.location}
-                </p>
-                <p className="text-gray-300 text-sm leading-relaxed opacity-90 mb-4">
-                  {currentVideo.description}
-                </p>
-                
+                {/* Basic Event Information */}
+                <div className="mb-4">
+                  <div className="font-bold text-base">{currentVideo.title}</div>
+                  <div className="text-sm text-gray-300">{currentVideo.cost}</div>
+                  <div className="text-sm text-gray-300">ID: {currentVideo.id}</div>
+                </div>
+
+                {/* Event Image Section */}
+                <div className="mb-4">
+                  <div className="flex items-center justify-center space-x-2">
+                    <button
+                      onClick={prevImage}
+                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    >
+                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+
+                    <div className="w-[180px] h-[120px] rounded-lg overflow-hidden bg-gray-800">
+                      <img
+                        src={currentVideo.eventImages[currentImageIndex]}
+                        alt={`${currentVideo.title} - Image ${currentImageIndex + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+
+                    <button
+                      onClick={nextImage}
+                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    >
+                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
                 {/* Booking Buttons */}
                 <div className="flex justify-center space-x-3">
                   <button className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors text-sm">
                     Book Now
                   </button>
-                  <button className="px-4 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-medium rounded-lg transition-colors text-sm backdrop-blur-sm border border-white border-opacity-30">
+                  <button className="px-4 py-2 bg-transparent hover:bg-white hover:bg-opacity-10 text-white font-medium rounded-lg transition-colors text-sm border border-white border-opacity-50">
                     Call to Book
                   </button>
                 </div>
