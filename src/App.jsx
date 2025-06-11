@@ -171,18 +171,6 @@ export default function App() {
               Your browser does not support the video tag.
             </video>
 
-            {/* Play Button Overlay */}
-            <div 
-              className="absolute inset-0 flex items-center justify-center cursor-pointer"
-              onClick={togglePlay}
-            >
-              {!isPlaying && (
-                <div className="p-4 bg-black bg-opacity-50 rounded-full backdrop-blur-sm">
-                  <FiPlay className="w-12 h-12 text-white ml-1" />
-                </div>
-              )}
-            </div>
-
             {/* Bottom Info */}
             <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
               <div className="text-white">
@@ -206,11 +194,13 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Navigation */}
+          {/* Navigation Buttons Outside Video Player */}
+          <div className="flex justify-between items-center mt-4 px-2">
             <button
               onClick={prevVideo}
-              className="absolute left-3 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors"
             >
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -219,7 +209,7 @@ export default function App() {
 
             <button
               onClick={nextVideo}
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors"
             >
               <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
