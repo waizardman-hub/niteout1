@@ -191,9 +191,19 @@ export default function App() {
                   <span className="mr-1">📍</span>
                   {currentVideo.location}
                 </p>
-                <p className="text-gray-300 text-sm leading-relaxed opacity-90">
+                <p className="text-gray-300 text-sm leading-relaxed opacity-90 mb-4">
                   {currentVideo.description}
                 </p>
+                
+                {/* Booking Buttons */}
+                <div className="flex justify-center space-x-3">
+                  <button className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors text-sm">
+                    Book Now
+                  </button>
+                  <button className="px-4 py-2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-medium rounded-lg transition-colors text-sm backdrop-blur-sm border border-white border-opacity-30">
+                    Call to Book
+                  </button>
+                </div>
               </div>
             </div>
 
