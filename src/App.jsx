@@ -1,3 +1,4 @@
+
 import { useState, useRef } from 'react'
 import { 
   FiShare2, 
@@ -95,142 +96,143 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-white">EventSpot</h1>
-              <span className="ml-2 px-2 py-1 bg-blue-600 text-white text-xs font-medium rounded-full">
-                Live
-              </span>
+    <div className="min-h-screen bg-gray-900 flex flex-col">
+      {/* Simple Header */}
+      <header className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-blue-500 rounded-lg"></div>
+              <h1 className="text-xl font-semibold text-gray-900">EventSpot</h1>
             </div>
-            <nav className="hidden md:flex space-x-8">
-              <a href="#" className="text-gray-300 hover:text-white font-medium transition-colors">Events</a>
-              <a href="#" className="text-gray-300 hover:text-white font-medium transition-colors">Venues</a>
-              <a href="#" className="text-gray-300 hover:text-white font-medium transition-colors">About</a>
+            <nav className="hidden md:flex items-center space-x-8">
+              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">Events</a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">Venues</a>
+              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">About</a>
             </nav>
           </div>
         </div>
       </header>
 
-      {/* Main Video Player */}
-      <div className="relative w-full max-w-md mx-auto">
-        <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl">
-          {/* Video Controls Top Bar */}
-          <div className="absolute top-0 left-0 right-0 z-30 bg-gradient-to-b from-black/60 to-transparent p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <button
-                  onClick={handleShare}
-                  className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors backdrop-blur-sm"
-                  title="Share"
-                >
-                  <FiShare2 className="w-5 h-5 text-white" />
-                </button>
-                <button
-                  onClick={toggleBookmark}
-                  className={`p-2 rounded-full transition-colors backdrop-blur-sm ${
-                    isBookmarked 
-                      ? 'bg-blue-600 hover:bg-blue-700' 
-                      : 'bg-white/20 hover:bg-white/30'
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center p-6">
+        <div className="w-full max-w-sm">
+          {/* Video Player */}
+          <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl">
+            {/* Top Controls */}
+            <div className="absolute top-0 left-0 right-0 z-30 p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={handleShare}
+                    className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    title="Share"
+                  >
+                    <FiShare2 className="w-5 h-5 text-white" />
+                  </button>
+                  <button
+                    onClick={toggleBookmark}
+                    className={`p-2 rounded-full transition-all backdrop-blur-sm ${
+                      isBookmarked 
+                        ? 'bg-blue-500 hover:bg-blue-600' 
+                        : 'bg-black bg-opacity-40 hover:bg-opacity-60'
+                    }`}
+                    title="Bookmark"
+                  >
+                    <FiBookmark className="w-5 h-5 text-white" />
+                  </button>
+                  <button
+                    onClick={toggleMute}
+                    className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    title={isMuted ? "Unmute" : "Mute"}
+                  >
+                    {isMuted ? (
+                      <FiVolumeX className="w-5 h-5 text-white" />
+                    ) : (
+                      <FiVolume2 className="w-5 h-5 text-white" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Video Element */}
+            <video
+              ref={videoRef}
+              className="w-full aspect-[9/16] object-cover"
+              poster={currentVideo.poster}
+              muted={isMuted}
+              playsInline
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onEnded={nextVideo}
+            >
+              <source src={currentVideo.src} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+
+            {/* Play Button Overlay */}
+            <div 
+              className="absolute inset-0 flex items-center justify-center cursor-pointer"
+              onClick={togglePlay}
+            >
+              {!isPlaying && (
+                <div className="p-4 bg-black bg-opacity-50 rounded-full backdrop-blur-sm">
+                  <FiPlay className="w-12 h-12 text-white ml-1" />
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Info */}
+            <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
+              <div className="text-white">
+                <h3 className="text-lg font-semibold mb-1">{currentVideo.title}</h3>
+                <p className="text-gray-300 text-sm mb-2 flex items-center">
+                  <span className="mr-1">📍</span>
+                  {currentVideo.location}
+                </p>
+                <p className="text-gray-300 text-sm leading-relaxed opacity-90">
+                  {currentVideo.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <button
+              onClick={prevVideo}
+              className="absolute left-3 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+            >
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <button
+              onClick={nextVideo}
+              className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+            >
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Video Indicators */}
+          <div className="mt-6 text-center">
+            <div className="flex justify-center space-x-2 mb-2">
+              {sampleVideos.map((_, index) => (
+                <div
+                  key={index}
+                  className={`w-2 h-2 rounded-full transition-colors ${
+                    index === currentVideoIndex ? 'bg-blue-500' : 'bg-gray-400'
                   }`}
-                  title="Bookmark"
-                >
-                  <FiBookmark className={`w-5 h-5 ${isBookmarked ? 'text-white fill-current' : 'text-white'}`} />
-                </button>
-                <button
-                  onClick={toggleMute}
-                  className="p-2 bg-white/20 rounded-full hover:bg-white/30 transition-colors backdrop-blur-sm"
-                  title={isMuted ? "Unmute" : "Mute"}
-                >
-                  {isMuted ? (
-                    <FiVolumeX className="w-5 h-5 text-white" />
-                  ) : (
-                    <FiVolume2 className="w-5 h-5 text-white" />
-                  )}
-                </button>
-              </div>
+                />
+              ))}
             </div>
+            <p className="text-gray-500 text-sm">
+              {currentVideoIndex + 1} of {sampleVideos.length}
+            </p>
           </div>
-
-          {/* Video Element */}
-          <video
-            ref={videoRef}
-            className="w-full aspect-[9/16] object-cover"
-            poster={currentVideo.poster}
-            muted={isMuted}
-            playsInline
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            onEnded={nextVideo}
-          >
-            <source src={currentVideo.src} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-
-          {/* Play/Pause Overlay */}
-          <div 
-            className="absolute inset-0 flex items-center justify-center cursor-pointer"
-            onClick={togglePlay}
-          >
-            {!isPlaying && (
-              <div className="p-4 bg-black/40 rounded-full backdrop-blur-sm">
-                <FiPlay className="w-12 h-12 text-white ml-1" />
-              </div>
-            )}
-          </div>
-
-          {/* Video Info Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-            <div className="text-white">
-              <h3 className="text-xl font-bold mb-2">{currentVideo.title}</h3>
-              <p className="text-gray-300 mb-2 flex items-center">
-                <span className="mr-2">📍</span>
-                {currentVideo.location}
-              </p>
-              <p className="text-gray-300 text-sm leading-relaxed">
-                {currentVideo.description}
-              </p>
-            </div>
-          </div>
-
-          {/* Navigation Buttons */}
-          <button
-            onClick={prevVideo}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 p-3 bg-black/40 rounded-full hover:bg-black/60 transition-colors backdrop-blur-sm"
-          >
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          <button
-            onClick={nextVideo}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 p-3 bg-black/40 rounded-full hover:bg-black/60 transition-colors backdrop-blur-sm"
-          >
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Video Counter */}
-        <div className="mt-4 text-center">
-          <div className="flex justify-center space-x-2">
-            {sampleVideos.map((_, index) => (
-              <div
-                key={index}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentVideoIndex ? 'bg-blue-500' : 'bg-gray-600'
-                }`}
-              />
-            ))}
-          </div>
-          <p className="text-gray-400 text-sm mt-2">
-            {currentVideoIndex + 1} of {sampleVideos.length}
-          </p>
         </div>
       </div>
     </div>
