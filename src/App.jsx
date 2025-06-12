@@ -54,6 +54,18 @@ const sampleVideos = [
   }
 ]
 
+const categories = [
+  "Date Night Spots",
+  "Art Galleries & Culture", 
+  "Boat Cruises & Island Getaways",
+  "Nightlife & Clubbing",
+  "Custom Events",
+  "Shopping & Markets",
+  "Food & Drink",
+  "Movie Nights",
+  "Adventure"
+]
+
 export default function App() {
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0)
   const [isMuted, setIsMuted] = useState(true)
@@ -61,6 +73,7 @@ export default function App() {
   const [isBookmarked, setIsBookmarked] = useState(false)
   const videoRef = useRef(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0)
 
   const currentVideo = sampleVideos[currentVideoIndex]
 
@@ -127,6 +140,18 @@ export default function App() {
     );
   };
 
+  const nextCategory = () => {
+    setCurrentCategoryIndex((prevIndex) =>
+      prevIndex === categories.length - 1 ? 0 : prevIndex + 1
+    );
+  };
+
+  const prevCategory = () => {
+    setCurrentCategoryIndex((prevIndex) =>
+      prevIndex === 0 ? categories.length - 1 : prevIndex - 1
+    );
+  };
+
   return (
     <div className="min-h-screen bg-gray-900 flex flex-col">
       {/* Simple Header */}
@@ -145,6 +170,48 @@ export default function App() {
           </div>
         </div>
       </header>
+
+      {/* Category Navigation Bar */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-6 py-3">
+          <div className="flex items-center justify-between">
+            <button
+              onClick={prevCategory}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            
+            <div className="flex-1 overflow-hidden mx-4">
+              <div className="flex space-x-4 justify-center">
+                {categories.slice(currentCategoryIndex, currentCategoryIndex + 3).map((category, index) => (
+                  <button
+                    key={currentCategoryIndex + index}
+                    className={`px-4 py-2 rounded-full font-medium transition-colors whitespace-nowrap ${
+                      index === 1 
+                        ? 'bg-blue-500 text-white' 
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+            
+            <button
+              onClick={nextCategory}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
 
       {/* Main Content */}
       <div className="flex-1 flex items-center justify-center p-6">
