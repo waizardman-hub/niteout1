@@ -19,8 +19,9 @@ const sampleVideos = [
     description: "Experience smooth jazz under the stars with craft cocktails and city views",
     cost: "$20",
     eventImages: [
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=400&h=300&fit=crop"
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=250&h=100&fit=crop"
     ]
   },
   {
@@ -32,8 +33,9 @@ const sampleVideos = [
     description: "Over 20 food trucks featuring international cuisine from around the world",
     cost: "Free",
     eventImages: [
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1551782450-a2132b4ba212?w=400&h=300&fit=crop"
+      "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1551782450-a2132b4ba212?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=250&h=100&fit=crop"
     ]
   },
   {
@@ -45,8 +47,9 @@ const sampleVideos = [
     description: "Contemporary art exhibition with wine reception and artist meet & greet",
     cost: "$15",
     eventImages: [
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1454165804606-c3d533b1Feature?w=400&h=300&fit=crop"
+      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=250&h=100&fit=crop",
+      "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=250&h=100&fit=crop"
     ]
   }
 ]
@@ -212,32 +215,16 @@ export default function App() {
 
                 {/* Event Image Section */}
                 <div className="mb-4">
-                  <div className="flex items-center justify-center space-x-2">
-                    <button
-                      onClick={prevImage}
-                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
-                    >
-                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-
-                    <div className="w-[180px] h-[120px] rounded-lg overflow-hidden bg-gray-800">
-                      <img
-                        src={currentVideo.eventImages[currentImageIndex]}
-                        alt={`${currentVideo.title} - Image ${currentImageIndex + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-
-                    <button
-                      onClick={nextImage}
-                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
-                    >
-                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
+                  <div className="flex justify-center space-x-2">
+                    {currentVideo.eventImages.map((image, index) => (
+                      <div key={index} className="w-[80px] h-[32px] rounded overflow-hidden bg-gray-800">
+                        <img
+                          src={image}
+                          alt={`${currentVideo.title} - Image ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
 
