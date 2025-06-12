@@ -215,16 +215,36 @@ export default function App() {
 
                 {/* Event Image Section */}
                 <div className="mb-4">
-                  <div className="flex justify-center space-x-2">
-                    {currentVideo.eventImages.map((image, index) => (
-                      <div key={index} className="w-[80px] h-[32px] rounded overflow-hidden bg-gray-800">
-                        <img
-                          src={image}
-                          alt={`${currentVideo.title} - Image ${index + 1}`}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    ))}
+                  <div className="flex items-center justify-center space-x-2">
+                    <button
+                      onClick={prevImage}
+                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    >
+                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
+
+                    <div className="flex space-x-2">
+                      {currentVideo.eventImages.map((image, index) => (
+                        <div key={index} className="w-[80px] h-[32px] rounded overflow-hidden bg-gray-800">
+                          <img
+                            src={image}
+                            alt={`${currentVideo.title} - Image ${index + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={nextImage}
+                      className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                    >
+                      <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
                   </div>
                 </div>
 
