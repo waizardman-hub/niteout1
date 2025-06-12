@@ -322,9 +322,9 @@ export default function App() {
             </button>
           </div>
 
-          <div className="w-full max-w-sm">
+          <div className="w-full max-w-sm mx-auto">
             {/* Video Player */}
-            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[80vh]">
             {/* Top Controls */}
             <div className="absolute top-0 left-0 right-0 z-30 p-4">
               <div className="flex items-center justify-between">
@@ -365,7 +365,7 @@ export default function App() {
             {/* Video Element */}
             <video
               ref={videoRef}
-              className="w-full aspect-[9/16] object-cover"
+              className="w-full h-full object-cover"
               poster={currentVideo.poster}
               muted={isMuted}
               playsInline
