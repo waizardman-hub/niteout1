@@ -209,7 +209,7 @@ export default function App() {
                 {/* Basic Event Information */}
                 <div className="mb-4">
                   <div className="font-bold text-base">{currentVideo.title}</div>
-                  <div className="text-sm text-gray-300">{currentVideo.cost}</div>
+                  <div className="text-sm text-gray-300">Event Price: {currentVideo.cost}</div>
                   <div className="text-sm text-gray-300">ID: {currentVideo.id}</div>
                 </div>
 
