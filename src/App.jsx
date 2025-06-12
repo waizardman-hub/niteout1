@@ -74,8 +74,33 @@ export default function App() {
   const videoRef = useRef(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0)
+  const [sortBy, setSortBy] = useState('latest')
 
-  const currentVideo = sampleVideos[currentVideoIndex]
+  // Sort videos based on selected criteria
+  const getSortedVideos = () => {
+    const videosCopy = [...sampleVideos]
+    switch (sortBy) {
+      case 'oldest':
+        return videosCopy.reverse()
+      case 'lowToHigh':
+        return videosCopy.sort((a, b) => {
+          const priceA = a.cost === 'Free' ? 0 : parseInt(a.cost.replace('$', ''))
+          const priceB = b.cost === 'Free' ? 0 : parseInt(b.cost.replace('$', ''))
+          return priceA - priceB
+        })
+      case 'highToLow':
+        return videosCopy.sort((a, b) => {
+          const priceA = a.cost === 'Free' ? 0 : parseInt(a.cost.replace('$', ''))
+          const priceB = b.cost === 'Free' ? 0 : parseInt(b.cost.replace('$', ''))
+          return priceB - priceA
+        })
+      default: // 'latest'
+        return videosCopy
+    }
+  }
+
+  const sortedVideos = getSortedVideos()
+  const currentVideo = sortedVideos[currentVideoIndex]
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -114,7 +139,7 @@ export default function App() {
 
   const nextVideo = () => {
     setCurrentVideoIndex((prevIndex) => 
-      prevIndex === sampleVideos.length - 1 ? 0 : prevIndex + 1
+      prevIndex === sortedVideos.length - 1 ? 0 : prevIndex + 1
     )
     setCurrentImageIndex(0) // Reset image index when video changes
     setIsPlaying(false)
@@ -122,7 +147,7 @@ export default function App() {
 
   const prevVideo = () => {
     setCurrentVideoIndex((prevIndex) => 
-      prevIndex === 0 ? sampleVideos.length - 1 : prevIndex - 1
+      prevIndex === 0 ? sortedVideos.length - 1 : prevIndex - 1
     )
     setCurrentImageIndex(0) // Reset image index when video changes
     setIsPlaying(false)
@@ -243,14 +268,30 @@ export default function App() {
               </div>
             </div>
             
-            <button
-              onClick={nextCategory}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            <div className="flex items-center space-x-3">
+              <select
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value)
+                  setCurrentVideoIndex(0) // Reset to first video when sorting changes
+                }}
+                className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="latest">Latest</option>
+                <option value="oldest">Oldest</option>
+                <option value="lowToHigh">Low to High</option>
+                <option value="highToLow">High to Low</option>
+              </select>
+              
+              <button
+                onClick={nextCategory}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -394,7 +435,7 @@ export default function App() {
           {/* Video Indicators */}
           <div className="mt-6 text-center">
             <div className="flex justify-center space-x-2 mb-2">
-              {sampleVideos.map((_, index) => (
+              {sortedVideos.map((_, index) => (
                 <div
                   key={index}
                   className={`w-2 h-2 rounded-full transition-colors ${
@@ -404,7 +445,7 @@ export default function App() {
               ))}
             </div>
             <p className="text-gray-500 text-sm">
-              {currentVideoIndex + 1} of {sampleVideos.length}
+              {currentVideoIndex + 1} of {sortedVideos.length}
             </p>
           </div>
           </div>
