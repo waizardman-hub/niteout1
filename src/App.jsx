@@ -268,36 +268,60 @@ export default function App() {
               </div>
             </div>
             
-            <div className="flex items-center space-x-3">
-              <select
-                value={sortBy}
-                onChange={(e) => {
-                  setSortBy(e.target.value)
-                  setCurrentVideoIndex(0) // Reset to first video when sorting changes
-                }}
-                className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-              >
-                <option value="latest">Latest</option>
-                <option value="oldest">Oldest</option>
-                <option value="lowToHigh">Low to High</option>
-                <option value="highToLow">High to Low</option>
-              </select>
-              
-              <button
-                onClick={nextCategory}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-              >
-                <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
+            <button
+              onClick={nextCategory}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-        <div className="flex-1 flex items-center justify-center p-6 bg-white">
+        <div className="flex-1 flex items-center justify-center p-6 bg-white relative">
+          {/* Sorting Dropdown - Top Right */}
+          <div className="absolute top-6 right-6 z-10">
+            <select
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value)
+                setCurrentVideoIndex(0) // Reset to first video when sorting changes
+              }}
+              className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
+            >
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="lowToHigh">Low to High</option>
+              <option value="highToLow">High to Low</option>
+            </select>
+          </div>
+
+          {/* Vertical Navigation Buttons - Right Side Center */}
+          <div className="absolute right-6 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4 z-10">
+            <button
+              onClick={prevVideo}
+              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+              title="Previous Event"
+            >
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+              </svg>
+            </button>
+
+            <button
+              onClick={nextVideo}
+              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+              title="Next Event"
+            >
+              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+
           <div className="w-full max-w-sm">
             {/* Video Player */}
             <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl">
@@ -411,26 +435,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Navigation Buttons Outside Video Player */}
-          <div className="flex justify-between items-center mt-4 px-2">
-            <button
-              onClick={prevVideo}
-              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors"
-            >
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <button
-              onClick={nextVideo}
-              className="p-3 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors"
-            >
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          
 
           {/* Video Indicators */}
           <div className="mt-6 text-center">
