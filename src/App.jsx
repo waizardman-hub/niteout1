@@ -229,10 +229,10 @@ export default function App() {
                   .map((category, index) => (
                     <button
                       key={currentCategoryIndex + index}
-                      className={`px-4 py-2 rounded-full font-medium transition-colors whitespace-nowrap ${
+                      className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
                         index === 1
-                          ? "bg-blue-500 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                          ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+                          : ""
                       }`}
                     >
                       {category}
