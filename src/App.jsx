@@ -449,7 +449,7 @@ export default function App() {
                   <button className="flex-1 max-h-12 rounded-lg bg-red-500 py-3 px-2 flex items-center justify-center text-center text-lg font-semibold cursor-pointer gap-2 text-white hover:bg-red-600 transition-colors">
                     Book Now
                   </button>
-                  <button className="flex-1 max-h-12 rounded-lg bg-red-500 py-3 px-2 flex items-center justify-center text-center text-lg font-semibold cursor-pointer gap-2 text-white hover:bg-red-600 transition-colors">
+                  <button className="flex-1 px-2 py-2 bg-transparent hover:bg-white hover:bg-opacity-10 text-white font-medium rounded-lg transition-colors text-sm border border-white border-opacity-50">
                     Call to Book
                   </button>
                 </div>
