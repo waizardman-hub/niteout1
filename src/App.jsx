@@ -67,6 +67,11 @@ const categories = [
   "Nightlife",
   "Family Friendly",
   "Outdoors",
+  "Quirky & Unusual",
+  "Underground Spots",
+  "Extreme Thrills",
+  "Community",
+  "Social Impact",
 ];
 
 export default function App() {
