@@ -488,23 +488,23 @@ export default function App() {
 
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
-                <div className="text-white">
+                <div className="text-white flex flex-col items-start space-y-4">
                   {/* Basic Event Information */}
-                  <div className="mb-4 -mt-[62px]">
-                    <div className="font-bold text-base">
+                  <div className="w-full">
+                    <div className="font-bold text-base mb-2">
                       {currentVideo.title}
                     </div>
-                    <div className="text-sm text-gray-300">
+                    <div className="text-sm text-gray-300 mb-2">
                       Event Budget: {currentVideo.cost}
                     </div>
-                    <div className="text-sm text-gray-300">
+                    <div className="text-sm text-gray-300 mb-2">
                       Location: {currentVideo.id}
                     </div>
-                    <div className="text-sm text-gray-300">
+                    <div className="text-sm text-gray-300 mb-3">
                       Date/Time: {currentVideo.id}
                     </div>
                     <button 
-                      className="mt-2 px-4 py-2 text-white text-sm font-medium rounded-lg transition-all"
+                      className="px-4 py-2 text-white text-sm font-medium rounded-lg transition-all"
                       style={{
                         color: 'rgb(255, 255, 255)',
                         background: 'rgba(255, 255, 255, 0.1)',
@@ -517,8 +517,8 @@ export default function App() {
                   </div>
 
                   {/* Event Image Section */}
-                  <div className="mb-4">
-                    <div className="flex items-center justify-center space-x-2">
+                  <div className="w-full">
+                    <div className="flex items-center justify-start space-x-2">
                       <button
                         onClick={prevImage}
                         className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
@@ -575,7 +575,7 @@ export default function App() {
                   </div>
 
                   {/* Booking Buttons */}
-                  <div className="flex justify-stretch space-x-2">
+                  <div className="w-full flex justify-start space-x-2">
                     <button className="flex-1 max-h-12 rounded-lg bg-red-500 py-3 px-2 flex items-center justify-center text-center text-lg font-semibold cursor-pointer gap-2 text-white hover:bg-red-600 transition-colors">
                       Book Now
                     </button>
