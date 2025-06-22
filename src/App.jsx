@@ -185,7 +185,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-6 py-3 ml-[120px]">
@@ -528,7 +528,7 @@ export default function App() {
         </div>
 
         {/* Right Sidebar - Vertical Navigation */}
-        <div className="w-20 bg-white border-l border-gray-200 flex flex-col items-center justify-center space-y-6">
+        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6">
           <button
             onClick={prevVideo}
             className="p-4 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
