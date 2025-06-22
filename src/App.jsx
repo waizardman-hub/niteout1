@@ -387,7 +387,7 @@ export default function App() {
             {/* Video Player */}
             <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[90vh]">
               {/* Top Controls */}
-              <div className="absolute top-0 left-0 right-0 z-30 p-4">
+              <div className="absolute top-0 left-0 right-0 z-30 p-1">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <button
@@ -439,7 +439,7 @@ export default function App() {
               </video>
 
               {/* Bottom Info */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
+              <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
                 <div className="text-white">
                   {/* Basic Event Information */}
                   <div className="mb-4">
