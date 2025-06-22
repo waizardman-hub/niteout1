@@ -195,12 +195,31 @@ export default function App() {
       <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-6 py-3 ml-[120px]">
           <div className="flex justify-center items-center">
-            <div className="flex space-x-4 overflow-x-auto px-4 justify-center items-center">
-              {categories.map((category, index) => (
+            <button
+              onClick={prevCategory}
+              className="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors mr-4"
+              title="Previous Categories"
+            >
+              <svg
+                className="w-5 h-5 text-gray-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <div className="flex space-x-4 px-4 justify-center items-center">
+              {categories.slice(currentCategoryIndex, currentCategoryIndex + 6).map((category, index) => (
                 <button
-                  key={index}
+                  key={currentCategoryIndex + index}
                   className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
-                    index === 1
+                    currentCategoryIndex + index === 1
                       ? "bg-green-500 text-white border-red-500 hover:bg-red-600"
                       : ""
                   }`}
@@ -209,6 +228,25 @@ export default function App() {
                 </button>
               ))}
             </div>
+            <button
+              onClick={nextCategory}
+              className="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors ml-4"
+              title="Next Categories"
+            >
+              <svg
+                className="w-5 h-5 text-gray-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
