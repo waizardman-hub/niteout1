@@ -305,9 +305,9 @@ export default function App() {
             </select>
           </div>
 
-          <div className="w-full max-w-sm mx-auto">
+          <div className="w-full max-w-md mx-auto">
             {/* Video Player */}
-            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[80vh]">
+            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[90vh]">
             {/* Top Controls */}
             <div className="absolute top-0 left-0 right-0 z-30 p-4">
               <div className="flex items-center justify-between">
