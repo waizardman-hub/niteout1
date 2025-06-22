@@ -490,7 +490,7 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
                 <div className="text-white">
                   {/* Basic Event Information */}
-                  <div className="mb-4">
+                  <div className="mb-4 -mt-5">
                     <div className="font-bold text-base">
                       {currentVideo.title}
                     </div>
@@ -503,6 +503,17 @@ export default function App() {
                     <div className="text-sm text-gray-300">
                       Date/Time: {currentVideo.id}
                     </div>
+                    <button 
+                      className="mt-2 px-6 py-3 text-white text-base font-medium rounded-lg transition-all"
+                      style={{
+                        color: 'rgb(255, 255, 255)',
+                        background: 'rgba(255, 255, 255, 0.1)',
+                        backdropFilter: 'blur(2px)',
+                        transition: '0.3s'
+                      }}
+                    >
+                      Event Details
+                    </button>
                   </div>
 
                   {/* Event Image Section */}
