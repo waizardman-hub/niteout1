@@ -403,11 +403,11 @@ export default function App() {
                 </div>
 
                 {/* Booking Buttons */}
-                <div className="flex justify-center space-x-3">
-                  <button className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors text-sm">
+                <div className="flex justify-stretch space-x-2">
+                  <button className="flex-1 px-2 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors text-sm">
                     Book Now
                   </button>
-                  <button className="px-4 py-2 bg-transparent hover:bg-white hover:bg-opacity-10 text-white font-medium rounded-lg transition-colors text-sm border border-white border-opacity-50">
+                  <button className="flex-1 px-2 py-2 bg-transparent hover:bg-white hover:bg-opacity-10 text-white font-medium rounded-lg transition-colors text-sm border border-white border-opacity-50">
                     Call to Book
                   </button>
                 </div>
