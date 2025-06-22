@@ -62,6 +62,7 @@ const sampleVideos = [
 
 const categories = [
   "Date Night",
+  "Music",
   "Art & Theatre",
   "Hidden Gems",
   "Nightlife",
@@ -494,10 +495,13 @@ export default function App() {
                       {currentVideo.title}
                     </div>
                     <div className="text-sm text-gray-300">
-                      Event Price: {currentVideo.cost}
+                      Event Budget: {currentVideo.cost}
                     </div>
                     <div className="text-sm text-gray-300">
-                      ID: {currentVideo.id}
+                      Location: {currentVideo.id}
+                    </div>
+                    <div className="text-sm text-gray-300">
+                      Date/Time: {currentVideo.id}
                     </div>
                   </div>
 
