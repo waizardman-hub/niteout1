@@ -196,22 +196,8 @@ export default function App() {
               <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">About</a>
             </nav>
 
-            {/* Right: Sorting Dropdown */}
-            <div>
-              <select
-                value={sortBy}
-                onChange={(e) => {
-                  setSortBy(e.target.value)
-                  setCurrentVideoIndex(0)
-                }}
-                className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
-              >
-                <option value="latest">Latest</option>
-                <option value="oldest">Oldest</option>
-                <option value="lowToHigh">Low to High</option>
-                <option value="highToLow">High to Low</option>
-              </select>
-            </div>
+            {/* Empty space for balance */}
+            <div></div>
           </div>
         </div>
       </header>
@@ -260,6 +246,23 @@ export default function App() {
 
       {/* Main Content - One Page Layout */}
       <div className="flex-1 flex bg-white">
+        {/* Sorting Dropdown */}
+        <div className="absolute top-4 right-4 z-10">
+          <select
+            value={sortBy}
+            onChange={(e) => {
+              setSortBy(e.target.value)
+              setCurrentVideoIndex(0)
+            }}
+            className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
+          >
+            <option value="latest">Latest</option>
+            <option value="oldest">Oldest</option>
+            <option value="lowToHigh">Low to High</option>
+            <option value="highToLow">High to Low</option>
+          </select>
+        </div>
+
         {/* Left Sidebar Navigation */}
         <div className="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 space-y-8">
           <div className="flex flex-col items-center space-y-6">
