@@ -62,6 +62,7 @@ const sampleVideos = [
 
 const categories = [
   "Date Night",
+  "Music",
   "Art & Theatre",
   "Hidden Gems",
   "Nightlife",
@@ -410,7 +411,7 @@ export default function App() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[242px]">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
@@ -494,10 +495,13 @@ export default function App() {
                       {currentVideo.title}
                     </div>
                     <div className="text-sm text-gray-300">
-                      Event Price: {currentVideo.cost}
+                      Event Budget: {currentVideo.cost}
                     </div>
                     <div className="text-sm text-gray-300">
-                      ID: {currentVideo.id}
+                      Location: {currentVideo.id}
+                    </div>
+                    <div className="text-sm text-gray-300">
+                      Date/Time: {currentVideo.id}
                     </div>
                   </div>
 
