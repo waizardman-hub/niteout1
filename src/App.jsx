@@ -187,10 +187,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       {/* Category Navigation Bar */}
-      <div className="bg-white shadow-sm border-b">
+      <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-6 py-3">
-          <div className="flex justify-center">
-            <div className="flex space-x-4 overflow-x-auto px-4">
+          <div className="flex justify-center items-center">
+            <div className="flex space-x-4 overflow-x-auto px-4 justify-center items-center">
               {categories.map((category, index) => (
                 <button
                   key={index}
