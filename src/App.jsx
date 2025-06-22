@@ -504,7 +504,7 @@ export default function App() {
                       Date/Time: {currentVideo.id}
                     </div>
                     <button 
-                      className="mt-2 px-6 py-3 text-white text-base font-medium rounded-lg transition-all"
+                      className="mt-2 px-4 py-2 text-white text-sm font-medium rounded-lg transition-all"
                       style={{
                         color: 'rgb(255, 255, 255)',
                         background: 'rgba(255, 255, 255, 0.1)',
