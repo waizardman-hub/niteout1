@@ -578,11 +578,11 @@ export default function App() {
         <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6 mr-[300px]">
           <button
             onClick={prevVideo}
-            className="p-4 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
             title="Previous Event"
           >
             <svg
-              className="w-6 h-6 text-white"
+              className="w-4 h-4 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -596,22 +596,13 @@ export default function App() {
             </svg>
           </button>
 
-          <div className="text-center">
-            <div className="text-sm font-medium text-gray-700">
-              {currentVideoIndex + 1}
-            </div>
-            <div className="text-xs text-gray-500">
-              of {sortedVideos.length}
-            </div>
-          </div>
-
           <button
             onClick={nextVideo}
-            className="p-4 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
             title="Next Event"
           >
             <svg
-              className="w-6 h-6 text-white"
+              className="w-4 h-4 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
