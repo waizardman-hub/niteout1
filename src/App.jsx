@@ -224,7 +224,7 @@ export default function App() {
       {/* Main Content - One Page Layout */}
       <div className="flex-1 flex bg-white relative">
         {/* Left Sidebar Navigation */}
-        <div className="w-full max-w-[222px] ml-auto pt-6 sticky h-full top-0 z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
+        <div className="w-full max-w-[222px] ml-auto pt-6 fixed h-screen top-0 left-0 z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
           <div className="flex flex-col space-y-4 px-2">
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
@@ -444,7 +444,7 @@ export default function App() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[222px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
