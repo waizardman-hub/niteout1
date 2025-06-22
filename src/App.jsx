@@ -365,7 +365,7 @@ export default function App() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[122px]">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[222px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
