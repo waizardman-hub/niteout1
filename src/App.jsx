@@ -245,24 +245,7 @@ export default function App() {
       </div>
 
       {/* Main Content - One Page Layout */}
-      <div className="flex-1 flex bg-white">
-        {/* Sorting Dropdown */}
-        <div className="absolute top-4 right-4 z-10">
-          <select
-            value={sortBy}
-            onChange={(e) => {
-              setSortBy(e.target.value)
-              setCurrentVideoIndex(0)
-            }}
-            className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
-          >
-            <option value="latest">Latest</option>
-            <option value="oldest">Oldest</option>
-            <option value="lowToHigh">Low to High</option>
-            <option value="highToLow">High to Low</option>
-          </select>
-        </div>
-
+      <div className="flex-1 flex bg-white relative">
         {/* Left Sidebar Navigation */}
         <div className="w-20 bg-white border-r border-gray-200 flex flex-col items-center py-6 space-y-8">
           <div className="flex flex-col items-center space-y-6">
@@ -305,6 +288,23 @@ export default function App() {
 
         {/* Center Video Player Area */}
         <div className="flex-1 flex items-center justify-center p-6 relative">
+          {/* Sorting Dropdown */}
+          <div className="absolute top-4 right-4 z-10">
+            <select
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value)
+                setCurrentVideoIndex(0)
+              }}
+              className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
+            >
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="lowToHigh">Low to High</option>
+              <option value="highToLow">High to Low</option>
+            </select>
+          </div>
+
           <div className="w-full max-w-sm mx-auto">
             {/* Video Player */}
             <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[80vh]">
