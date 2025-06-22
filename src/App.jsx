@@ -575,7 +575,7 @@ export default function App() {
         </div>
 
         {/* Right Sidebar - Vertical Navigation */}
-        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6 mr-[300px]">
+        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6 mr-[200px]">
           <button
             onClick={prevVideo}
             className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
