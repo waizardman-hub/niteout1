@@ -237,7 +237,7 @@ export default function App() {
       {/* Main Content - One Page Layout */}
       <div className="flex-1 flex bg-white relative">
         {/* Left Sidebar Navigation */}
-        <div className="w-32 bg-white border-r border-gray-200 flex flex-col items-start py-6 space-y-4">
+        <div className="w-full max-w-[222px] ml-auto pt-6 sticky h-full top-0 z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
           <div className="flex flex-col space-y-4 px-2">
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg className="w-5 h-5 text-gray-600 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
