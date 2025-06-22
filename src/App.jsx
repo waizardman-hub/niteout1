@@ -182,22 +182,12 @@ export default function App() {
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-full mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            {/* Left: Logo and Title */}
+          <div className="flex items-center justify-end">
+            {/* Right: Logo and Title */}
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-blue-500 rounded-lg"></div>
               <h1 className="text-xl font-semibold text-gray-900">EventSpot</h1>
             </div>
-
-            {/* Center: Navigation Menu */}
-            <nav className="flex items-center space-x-8">
-              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">Events</a>
-              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">Venues</a>
-              <a href="#" className="text-gray-600 hover:text-gray-900 font-medium">About</a>
-            </nav>
-
-            {/* Empty space for balance */}
-            <div></div>
           </div>
         </div>
       </header>
