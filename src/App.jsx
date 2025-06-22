@@ -408,6 +408,8 @@ export default function App() {
                     >
                       <FiBookmark className="w-5 h-5 text-white" />
                     </button>
+                  </div>
+                  <div>
                     <button
                       onClick={toggleMute}
                       className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
