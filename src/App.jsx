@@ -61,15 +61,12 @@ const sampleVideos = [
 ];
 
 const categories = [
-  "Date Night Spots",
-  "Art Galleries & Culture",
-  "Boat Cruises & Island Getaways",
-  "Nightlife & Clubbing",
-  "Custom Events",
-  "Shopping & Markets",
-  "Food & Drink",
-  "Movie Nights",
-  "Adventure",
+  "Date Night",
+  "Art & Theatre",
+  "Hidden Gems",
+  "Nightlife",
+  "Family Friendly",
+  "Outdoors",
 ];
 
 export default function App() {
