@@ -186,19 +186,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-full mx-auto px-6 py-4">
-          <div className="flex items-center justify-end">
-            {/* Right: Logo and Title */}
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-blue-500 rounded-lg"></div>
-              <h1 className="text-xl font-semibold text-gray-900">EventSpot</h1>
-            </div>
-          </div>
-        </div>
-      </header>
-
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-full mx-auto px-6 py-3">
