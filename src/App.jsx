@@ -503,7 +503,15 @@ export default function App() {
                     <div className="text-sm text-gray-300">
                       Date/Time: {currentVideo.id}
                     </div>
-                    <button className="mt-2 px-3 py-1 bg-black bg-opacity-50 text-white text-sm rounded-lg hover:bg-opacity-70 transition-all backdrop-blur-sm">
+                    <button 
+                      className="mt-2 px-6 py-3 text-white text-base font-medium rounded-lg transition-all"
+                      style={{
+                        color: 'rgb(255, 255, 255)',
+                        background: 'rgba(255, 255, 255, 0.1)',
+                        backdropFilter: 'blur(2px)',
+                        transition: '0.3s'
+                      }}
+                    >
                       Event Details
                     </button>
                   </div>
