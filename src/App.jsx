@@ -202,63 +202,21 @@ export default function App() {
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-full mx-auto px-6 py-3">
-          <div className="flex items-center justify-between">
-            <button
-              onClick={prevCategory}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-
-            <div className="flex-1 overflow-hidden mx-4">
-              <div className="flex space-x-4 justify-center">
-                {categories
-                  .slice(currentCategoryIndex, currentCategoryIndex + 3)
-                  .map((category, index) => (
-                    <button
-                      key={currentCategoryIndex + index}
-                      className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
-                        index === 1
-                          ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
-                          : ""
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  ))}
-              </div>
+          <div className="flex justify-center">
+            <div className="flex space-x-4 overflow-x-auto px-4">
+              {categories.map((category, index) => (
+                <button
+                  key={index}
+                  className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
+                    index === 1
+                      ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+                      : ""
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
             </div>
-
-            <button
-              onClick={nextCategory}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
