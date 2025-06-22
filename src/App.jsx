@@ -201,7 +201,7 @@ export default function App() {
                   key={index}
                   className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
                     index === 1
-                      ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+                      ? "bg-green-500 text-white border-red-500 hover:bg-red-600"
                       : ""
                   }`}
                 >
@@ -370,7 +370,7 @@ export default function App() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[342px]">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[242px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
