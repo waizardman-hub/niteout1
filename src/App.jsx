@@ -414,26 +414,7 @@ export default function App() {
               </div>
             </div>
           </div>
-
-          
-
-          {/* Video Indicators */}
-          <div className="mt-6 text-center">
-            <div className="flex justify-center space-x-2 mb-2">
-              {sortedVideos.map((_, index) => (
-                <div
-                  key={index}
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    index === currentVideoIndex ? 'bg-blue-500' : 'bg-gray-400'
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="text-gray-500 text-sm">
-              {currentVideoIndex + 1} of {sortedVideos.length}
-            </p>
-          </div>
-          </div>
+        </div>
         </div>
 
         {/* Right Sidebar - Vertical Navigation */}
