@@ -67,6 +67,11 @@ const categories = [
   "Nightlife",
   "Family Friendly",
   "Outdoors",
+  "Quirky & Unusual",
+  "Underground Spots",
+  "Extreme Thrills",
+  "Community",
+  "Social Impact",
 ];
 
 export default function App() {
@@ -185,80 +190,25 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-full mx-auto px-6 py-4">
-          <div className="flex items-center justify-end">
-            {/* Right: Logo and Title */}
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-blue-500 rounded-lg"></div>
-              <h1 className="text-xl font-semibold text-gray-900">EventSpot</h1>
-            </div>
-          </div>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-full mx-auto px-6 py-3">
-          <div className="flex items-center justify-between">
-            <button
-              onClick={prevCategory}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
-
-            <div className="flex-1 overflow-hidden mx-4">
-              <div className="flex space-x-4 justify-center">
-                {categories
-                  .slice(currentCategoryIndex, currentCategoryIndex + 3)
-                  .map((category, index) => (
-                    <button
-                      key={currentCategoryIndex + index}
-                      className={`px-4 py-2 rounded-full font-medium transition-colors whitespace-nowrap ${
-                        index === 1
-                          ? "bg-blue-500 text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  ))}
-              </div>
+      <div className="bg-white shadow-sm">
+        <div className="max-w-full mx-auto px-6 py-3 ml-[120px]">
+          <div className="flex justify-center items-center">
+            <div className="flex space-x-4 overflow-x-auto px-4 justify-center items-center">
+              {categories.map((category, index) => (
+                <button
+                  key={index}
+                  className={`rounded-md min-w-fit w-24 bg-white text-gray-800 border border-gray-200 flex py-3 px-2 gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap ${
+                    index === 1
+                      ? "bg-red-500 text-white border-red-500 hover:bg-red-600"
+                      : ""
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
             </div>
-
-            <button
-              onClick={nextCategory}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
@@ -266,99 +216,69 @@ export default function App() {
       {/* Main Content - One Page Layout */}
       <div className="flex-1 flex bg-white relative">
         {/* Left Sidebar Navigation */}
-        <div className="w-full max-w-[222px] ml-auto pt-6 sticky h-full top-0 z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
-          <div className="flex flex-col space-y-4 px-2">
+        <div className="w-full max-w-[222px] ml-auto pt-6 fixed h-screen top-0 left-[120px] z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
+          <div className="flex flex-col space-y-4 px-2 pr-[18px]">
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                />
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Home
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Search
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                />
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Offers
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Favorites
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
-                />
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Ratings
               </span>
             </button>
@@ -371,114 +291,78 @@ export default function App() {
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 About Niteout
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                />
+                <path d="M18,8h-1V6c0-2.76-2.24-5-5-5S7,3.24,7,6v2H6c-1.1,0-2,0.9-2,2v10c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2V10C20,8.9,19.1,8,18,8z M12,17c-1.1,0-2-0.9-2-2s0.9-2,2-2s2,0.9,2,2S13.1,17,12,17z M15.1,8H8.9V6c0-1.71,1.39-3.1,3.1-3.1s3.1,1.39,3.1,3.1V8z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Privacy Policy
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
+                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Terms of Use
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
+                <path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 FAQ
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Contact Us
               </span>
             </button>
 
             <button className="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-colors group w-full">
               <svg
-                className="w-5 h-5 text-gray-600 group-hover:text-blue-500"
-                fill="none"
-                stroke="currentColor"
+                className="w-6 h-6 text-gray-600 group-hover:text-blue-500"
+                fill="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-                />
+                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
               </svg>
-              <span className="text-sm text-gray-600 group-hover:text-blue-500">
+              <span className="text-base text-gray-600 group-hover:text-blue-500">
                 Blog
               </span>
             </button>
@@ -486,7 +370,7 @@ export default function App() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[342px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
@@ -529,6 +413,8 @@ export default function App() {
                     >
                       <FiBookmark className="w-5 h-5 text-white" />
                     </button>
+                  </div>
+                  <div>
                     <button
                       onClick={toggleMute}
                       className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
@@ -560,7 +446,7 @@ export default function App() {
               </video>
 
               {/* Bottom Info */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
+              <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
                 <div className="text-white">
                   {/* Basic Event Information */}
                   <div className="mb-4">
@@ -649,7 +535,7 @@ export default function App() {
         </div>
 
         {/* Right Sidebar - Vertical Navigation */}
-        <div className="w-20 bg-white border-l border-gray-200 flex flex-col items-center justify-center space-y-6">
+        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6">
           <button
             onClick={prevVideo}
             className="p-4 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
