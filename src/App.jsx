@@ -503,6 +503,9 @@ export default function App() {
                     <div className="text-sm text-gray-300">
                       Date/Time: {currentVideo.id}
                     </div>
+                    <button className="mt-2 px-3 py-1 bg-black bg-opacity-50 text-white text-sm rounded-lg hover:bg-opacity-70 transition-all backdrop-blur-sm">
+                      Event Details
+                    </button>
                   </div>
 
                   {/* Event Image Section */}
