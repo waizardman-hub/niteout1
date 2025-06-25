@@ -36,11 +36,14 @@ const sampleVideos = [
       "Comfortable Seating",
     ],
     contactInfo: {
-      organizer: "{organizer}",
+      organizer: "Jazz Lounge Events",
       phone: "+234 901 234 5678",
       email: "events@jazzlounge.com",
       website: "www.jazzlounge.com",
     },
+    nextEvent: "December 15, 2024",
+    category: "Music & Entertainment",
+    verified: true,
   },
   {
     id: 2,
@@ -70,10 +73,14 @@ const sampleVideos = [
       "Parking Available",
     ],
     contactInfo: {
+      organizer: "Jazz Lounge Events",
       phone: "+234 902 345 6789",
       email: "info@outdoorcinema.com",
       website: "www.outdoorcinema.com",
     },
+    nextEvent: "December 15, 2024",
+    category: "Music & Entertainment",
+    verified: true,
   },
   {
     id: 3,
@@ -103,10 +110,14 @@ const sampleVideos = [
       "Photo Session",
     ],
     contactInfo: {
+      organizer: "Jazz Lounge Events",
       phone: "+234 903 456 7890",
       email: "studio@3dcasting.com",
       website: "www.3dcasting.com",
     },
+    nextEvent: "December 15, 2024",
+    category: "Music & Entertainment",
+    verified: true,
   },
 ];
 
@@ -213,6 +224,18 @@ export default function EventDetails() {
                   Duration: {event.duration}
                 </span>
               </div>
+              <div className="flex items-center space-x-3">
+                <FiClock className="w-5 h-5 text-red-500" />
+                <span className="text-gray-700">
+                  Next Event: {event.nextEvent}
+                </span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <FiClock className="w-5 h-5 text-red-500" />
+                <span className="text-gray-700">
+                  Category: {event.category}
+                </span>
+              </div>
             </div>
 
             {/* Detailed Description */}
@@ -246,6 +269,9 @@ export default function EventDetails() {
                 Contact & Booking
               </h3>
               <div className="space-y-2 mb-4">
+                <p className="text-gray-600">
+                  Organizer: {event.contactInfo.organizer}
+                </p>
                 <p className="text-gray-600">
                   Phone: {event.contactInfo.phone}
                 </p>
