@@ -12,14 +12,15 @@ import "./App.css";
 const sampleVideos = [
   {
     id: 1,
-    title: "Rooftop Jazz Night",
-    location: "Sky Lounge",
+    title: "Escape Room",
+    location: "Silverbird Galleria, Victoria Island",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
     poster:
       "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=700&fit=crop",
     description:
       "Experience smooth jazz under the stars with craft cocktails and city views",
-    cost: "$20",
+    budget: "Low",
+    availability: "Yesterday",
     eventImages: [
       "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=250&h=100&fit=crop",
@@ -28,14 +29,15 @@ const sampleVideos = [
   },
   {
     id: 2,
-    title: "Food Truck Festival",
-    location: "Central Park",
+    title: "Outdoor Movie Night",
+    location: "Multi Venue",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
     poster:
       "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=700&fit=crop",
     description:
       "Over 20 food trucks featuring international cuisine from around the world",
-    cost: "Free",
+    budget: "Low",
+    availability: "25th April, 2025",
     eventImages: [
       "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1551782450-a2132b4ba212?w=250&h=100&fit=crop",
@@ -44,14 +46,15 @@ const sampleVideos = [
   },
   {
     id: 3,
-    title: "Art Gallery Opening",
-    location: "Modern Art Museum",
+    title: "3D Hand Casting",
+    location: "25, Ogunlana Drive, Surulere",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
     poster:
       "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=700&fit=crop",
     description:
       "Contemporary art exhibition with wine reception and artist meet & greet",
-    cost: "$15",
+    budget: "Low",
+    availability: "Yesterday",
     eventImages: [
       "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=250&h=100&fit=crop",
@@ -495,21 +498,21 @@ export default function App() {
                       {currentVideo.title}
                     </div>
                     <div className="text-sm text-gray-300 mb-2">
-                      Event Budget: {currentVideo.cost}
+                      Event Budget: {currentVideo.budget}
                     </div>
                     <div className="text-sm text-gray-300 mb-2">
-                      Location: {currentVideo.id}
+                      Location: {currentVideo.location}
                     </div>
                     <div className="text-sm text-gray-300 mb-3">
-                      Date/Time: {currentVideo.id}
+                      Last Seen: {currentVideo.availability}
                     </div>
-                    <button 
+                    <button
                       className="px-4 py-2 text-white text-sm font-medium rounded-lg transition-all"
                       style={{
-                        color: 'rgb(255, 255, 255)',
-                        background: 'rgba(255, 255, 255, 0.1)',
-                        backdropFilter: 'blur(2px)',
-                        transition: '0.3s'
+                        color: "rgb(255, 255, 255)",
+                        background: "rgba(255, 255, 255, 0.1)",
+                        backdropFilter: "blur(2px)",
+                        transition: "0.3s",
                       }}
                     >
                       Event Details
