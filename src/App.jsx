@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 import {
   FiShare2,
   FiBookmark,
@@ -8,6 +9,7 @@ import {
   FiPause,
 } from "react-icons/fi";
 import "./App.css";
+import EventDetails from "./EventDetails";
 
 const sampleVideos = [
   {
@@ -78,7 +80,8 @@ const categories = [
   "Social Impact",
 ];
 
-export default function App() {
+function MainApp() {
+  const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -507,7 +510,8 @@ export default function App() {
                       Last Seen: {currentVideo.availability}
                     </div>
                     <button
-                      className="px-4 py-2 text-white text-sm font-medium rounded-lg transition-all"
+                      onClick={() => navigate(`/event/${currentVideo.id}`)}
+                      className="px-4 py-2 text-white text-sm font-medium rounded-lg transition-all hover:bg-white hover:bg-opacity-20"
                       style={{
                         color: "rgb(255, 255, 255)",
                         background: "rgba(255, 255, 255, 0.1)",
@@ -636,5 +640,16 @@ export default function App() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<MainApp />} />
+        <Route path="/event/:id" element={<EventDetails />} />
+      </Routes>
+    </Router>
   );
 }
