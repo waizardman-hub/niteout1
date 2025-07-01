@@ -194,7 +194,7 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col overflow-hidden">
+    <div className="h-dvh bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-8 py-3 ml-[120px]">
