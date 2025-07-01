@@ -1,5 +1,10 @@
 import { useState, useRef } from "react";
-import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useNavigate,
+} from "react-router-dom";
 import {
   FiShare2,
   FiBookmark,
@@ -66,15 +71,7 @@ const sampleVideos = [
 ];
 
 const categories = [
-  "Date Night",
-  "Music",
-  "Art & Theatre",
   "Hidden Gems",
-  "Nightlife",
-  "Family Friendly",
-  "Outdoors",
-  "Quirky & Unusual",
-  "Underground Spots",
   "Extreme Thrills",
   "Community",
   "Social Impact",

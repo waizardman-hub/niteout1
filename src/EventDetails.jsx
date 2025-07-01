@@ -1,3 +1,4 @@
+
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FiArrowLeft,
@@ -5,6 +6,13 @@ import {
   FiCalendar,
   FiDollarSign,
   FiClock,
+  FiUsers,
+  FiTag,
+  FiShield,
+  FiCheckCircle,
+  FiTruck,
+  FiEye,
+  FiAward,
 } from "react-icons/fi";
 
 const sampleVideos = [
@@ -17,7 +25,7 @@ const sampleVideos = [
       "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=700&fit=crop",
     highlights:
       "Experience smooth jazz under the stars with craft cocktails and city views",
-    cost: "Low",
+    cost: "₦58,000",
     nextEvent: "Yesterday",
     eventImages: [
       "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=100&fit=crop",
@@ -26,8 +34,8 @@ const sampleVideos = [
     ],
     detailedDescription:
       "Join us for an unforgettable evening of smooth jazz music under the starlit sky. Our rooftop venue offers panoramic city views while you enjoy expertly crafted cocktails and premium wines. The event features local and international jazz artists performing classic and contemporary pieces.",
-    Organizer: "3 hours",
-    Category: "150 people",
+    duration: "3 hours",
+    capacity: "150 people",
     amenities: [
       "Live Jazz Band",
       "Craft Cocktails",
@@ -44,6 +52,12 @@ const sampleVideos = [
     nextEvent: "December 15, 2024",
     category: "Music & Entertainment",
     verified: true,
+    eventId: "2F15",
+    attendance: "0 registered",
+    spots: "25 spots left",
+    condition: "New",
+    rating: "4.8",
+    reviews: "124 reviews",
   },
   {
     id: 2,
@@ -54,7 +68,7 @@ const sampleVideos = [
       "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=700&fit=crop",
     description:
       "Over 20 food trucks featuring international cuisine from around the world",
-    budget: "Low",
+    cost: "₦25,000",
     availability: "25th April, 2025",
     eventImages: [
       "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=250&h=100&fit=crop",
@@ -73,14 +87,20 @@ const sampleVideos = [
       "Parking Available",
     ],
     contactInfo: {
-      organizer: "Jazz Lounge Events",
+      organizer: "Outdoor Cinema Co.",
       phone: "+234 902 345 6789",
       email: "info@outdoorcinema.com",
       website: "www.outdoorcinema.com",
     },
     nextEvent: "December 15, 2024",
-    category: "Music & Entertainment",
+    category: "Entertainment",
     verified: true,
+    eventId: "3M22",
+    attendance: "45 registered",
+    spots: "15 spots left",
+    condition: "Popular",
+    rating: "4.6",
+    reviews: "89 reviews",
   },
   {
     id: 3,
@@ -91,7 +111,7 @@ const sampleVideos = [
       "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=700&fit=crop",
     description:
       "Contemporary art exhibition with wine reception and artist meet & greet",
-    budget: "Low",
+    cost: "₦15,000",
     availability: "Yesterday",
     eventImages: [
       "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=250&h=100&fit=crop",
@@ -110,14 +130,20 @@ const sampleVideos = [
       "Photo Session",
     ],
     contactInfo: {
-      organizer: "Jazz Lounge Events",
+      organizer: "Creative Arts Studio",
       phone: "+234 903 456 7890",
       email: "studio@3dcasting.com",
       website: "www.3dcasting.com",
     },
     nextEvent: "December 15, 2024",
-    category: "Music & Entertainment",
+    category: "Arts & Crafts",
     verified: true,
+    eventId: "1A08",
+    attendance: "12 registered",
+    spots: "8 spots left",
+    condition: "Limited",
+    rating: "4.9",
+    reviews: "67 reviews",
   },
 ];
 
@@ -162,137 +188,224 @@ export default function EventDetails() {
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Image Section */}
-          <div className="space-y-4">
-            <div className="aspect-video rounded-xl overflow-hidden shadow-lg">
-              <img
-                src={event.poster}
-                alt={event.title}
-                className="w-full h-full object-cover"
-              />
+        {/* Hero Section */}
+        <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-8">
+          <div className="aspect-video">
+            <img
+              src={event.poster}
+              alt={event.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          
+          {/* Event Info Bar */}
+          <div className="p-6 border-b">
+            <div className="flex justify-between items-start">
+              <div>
+                <h1 className="text-2xl font-bold text-red-500 mb-1">
+                  {event.cost}
+                </h1>
+                <p className="text-sm text-gray-500">Including tax</p>
+              </div>
+              <div className="text-right">
+                <h2 className="text-xl font-semibold text-gray-800">
+                  {event.title}
+                </h2>
+                <p className="text-sm text-gray-600">
+                  Event starts from {event.nextEvent}
+                </p>
+                <p className="text-sm text-gray-500">
+                  Event ID: {event.eventId}
+                </p>
+              </div>
             </div>
-
-            {/* Event Images Gallery */}
-            <div className="grid grid-cols-3 gap-2">
-              {event.eventImages.map((image, index) => (
-                <div
-                  key={index}
-                  className="aspect-video rounded-lg overflow-hidden"
-                >
-                  <img
-                    src={image}
-                    alt={`${event.title} - ${index + 1}`}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform cursor-pointer"
-                  />
-                </div>
-              ))}
+            
+            {/* Quick Stats */}
+            <div className="flex space-x-4 mt-4">
+              <div className="flex items-center space-x-1 px-3 py-1 bg-gray-100 rounded-full">
+                <FiUsers className="w-4 h-4 text-gray-600" />
+                <span className="text-sm text-gray-700">{event.attendance}</span>
+              </div>
+              <div className="flex items-center space-x-1 px-3 py-1 bg-gray-100 rounded-full">
+                <FiCalendar className="w-4 h-4 text-gray-600" />
+                <span className="text-sm text-gray-700">{event.spots}</span>
+              </div>
+              <div className="flex items-center space-x-1 px-3 py-1 bg-gray-100 rounded-full">
+                <FiTag className="w-4 h-4 text-gray-600" />
+                <span className="text-sm text-gray-700">{event.condition}</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Details Section */}
-          <div className="space-y-6">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800 mb-2">
-                {event.title}
-              </h1>
-              <p className="text-gray-600 text-lg">{event.description}</p>
+        {/* Reasons to Book Section */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">
+            Reasons to book it from NiteOut
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="flex items-center space-x-3 p-3 border rounded-lg">
+              <FiShield className="w-5 h-5 text-red-500" />
+              <span className="text-sm text-gray-700">Booking returned if not suitable.</span>
             </div>
+            <div className="flex items-center space-x-3 p-3 border rounded-lg">
+              <FiTruck className="w-5 h-5 text-red-500" />
+              <span className="text-sm text-gray-700">Doorstep delivery</span>
+            </div>
+            <div className="flex items-center space-x-3 p-3 border rounded-lg">
+              <FiEye className="w-5 h-5 text-red-500" />
+              <span className="text-sm text-gray-700">Inspected</span>
+            </div>
+            <div className="flex items-center space-x-3 p-3 border rounded-lg">
+              <FiAward className="w-5 h-5 text-red-500" />
+              <span className="text-sm text-gray-700">Guaranteed.</span>
+            </div>
+          </div>
+        </div>
 
-            {/* Key Info */}
-            <div className="bg-white rounded-xl p-6 shadow-sm space-y-4">
-              <div className="flex items-center space-x-3">
-                <FiMapPin className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">{event.location}</span>
+        {/* Event Details Tabs */}
+        <div className="bg-white rounded-lg shadow-sm mb-8">
+          <div className="border-b">
+            <div className="flex space-x-8 px-6">
+              <button className="py-4 text-red-500 border-b-2 border-red-500 font-medium">
+                Event Details
+              </button>
+              <button className="py-4 text-gray-600 hover:text-gray-800">
+                Event Specifications
+              </button>
+            </div>
+          </div>
+          
+          {/* Details Grid */}
+          <div className="p-6">
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiUsers className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.attendance.split(' ')[0]}</p>
+                <p className="text-xs text-gray-500">Attendance</p>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <FiCalendar className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">
-                  Available: {event.availability}
-                </span>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiCalendar className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.duration.split(' ')[0]}</p>
+                <p className="text-xs text-gray-500">Duration</p>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <FiDollarSign className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">Budget: {event.budget}</span>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiClock className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.condition}</p>
+                <p className="text-xs text-gray-500">Event Type</p>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <FiClock className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">
-                  Duration: {event.duration}
-                </span>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiTag className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.nextEvent.split(' ')[2] || '2024'}</p>
+                <p className="text-xs text-gray-500">Year</p>
               </div>
-              <div className="flex items-center space-x-3">
-                <FiClock className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">
-                  Next Event: {event.nextEvent}
-                </span>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiMapPin className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.capacity.split(' ')[0]}</p>
+                <p className="text-xs text-gray-500">Capacity</p>
               </div>
-              <div className="flex items-center space-x-3">
-                <FiClock className="w-5 h-5 text-red-500" />
-                <span className="text-gray-700">
-                  Category: {event.category}
-                </span>
+              
+              <div className="text-center">
+                <div className="flex items-center justify-center mb-2">
+                  <FiCheckCircle className="w-5 h-5 text-red-500" />
+                </div>
+                <p className="text-sm font-medium text-gray-800">{event.location.split(',')[0]}</p>
+                <p className="text-xs text-gray-500">Location</p>
               </div>
             </div>
+            
+            {/* Second Row */}
+            <div className="grid grid-cols-2 md:grid-cols-6 gap-6 mt-6 pt-6 border-t">
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">{event.contactInfo.organizer}</p>
+                <p className="text-xs text-gray-500">Organizer</p>
+              </div>
+              
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">{event.category}</p>
+                <p className="text-xs text-gray-500">Category</p>
+              </div>
+              
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">{event.condition}</p>
+                <p className="text-xs text-gray-500">Event Level</p>
+              </div>
+              
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">{event.verified ? 'Yes' : 'No'}</p>
+                <p className="text-xs text-gray-500">Verified</p>
+              </div>
+              
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">{event.category}</p>
+                <p className="text-xs text-gray-500">Event Type</p>
+              </div>
+              
+              <div className="text-center">
+                <p className="text-sm font-medium text-gray-800">Premium</p>
+                <p className="text-xs text-gray-500">Package</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            {/* Detailed Description */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">
-                About This Event
+        {/* Inspection Section */}
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center space-x-2">
+              <FiShield className="w-5 h-5 text-gray-600" />
+              <h3 className="text-lg font-semibold text-gray-800">
+                Event verification
               </h3>
-              <p className="text-gray-600 leading-relaxed">
-                {event.detailedDescription}
-              </p>
             </div>
-
-            {/* Amenities */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">
-                What's Included
-              </h3>
-              <div className="grid grid-cols-1 gap-2">
-                {event.amenities.map((amenity, index) => (
-                  <div key={index} className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                    <span className="text-gray-600">{amenity}</span>
-                  </div>
-                ))}
-              </div>
+            <button className="text-sm text-blue-600 hover:text-blue-800">
+              View All
+            </button>
+          </div>
+          
+          <div className="space-y-3">
+            <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <span className="text-gray-700">Event Description</span>
+              <FiCheckCircle className="w-5 h-5 text-green-500" />
             </div>
-
-            {/* Contact & Booking */}
-            <div className="bg-white rounded-xl p-6 shadow-sm">
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
-                Contact & Booking
-              </h3>
-              <div className="space-y-2 mb-4">
-                <p className="text-gray-600">
-                  Organizer: {event.contactInfo.organizer}
-                </p>
-                <p className="text-gray-600">
-                  Phone: {event.contactInfo.phone}
-                </p>
-                <p className="text-gray-600">
-                  Email: {event.contactInfo.email}
-                </p>
-                <p className="text-gray-600">
-                  Website: {event.contactInfo.website}
-                </p>
-                <p className="text-gray-600">Capacity: {event.capacity}</p>
-              </div>
-
-              <div className="flex space-x-3">
-                <button className="flex-1 bg-red-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-red-600 transition-colors">
-                  Book Now
-                </button>
-                <button className="flex-1 border border-red-500 text-red-500 py-3 px-6 rounded-lg font-semibold hover:bg-red-50 transition-colors">
-                  Call to Book
-                </button>
-              </div>
+            <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <span className="text-gray-700">Organizer Verification</span>
+              <FiCheckCircle className="w-5 h-5 text-green-500" />
             </div>
+            <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <span className="text-gray-700">Location Confirmation</span>
+              <FiCheckCircle className="w-5 h-5 text-green-500" />
+            </div>
+            <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <span className="text-gray-700">Amenities Check</span>
+              <FiCheckCircle className="w-5 h-5 text-green-500" />
+            </div>
+          </div>
+        </div>
+
+        {/* Booking Section */}
+        <div className="bg-white rounded-lg shadow-sm p-6">
+          <div className="flex space-x-4">
+            <button className="flex-1 bg-red-500 text-white py-4 px-6 rounded-lg font-semibold hover:bg-red-600 transition-colors text-lg">
+              Book Now
+            </button>
+            <button className="flex-1 border-2 border-red-500 text-red-500 py-4 px-6 rounded-lg font-semibold hover:bg-red-50 transition-colors text-lg">
+              Call to Book
+            </button>
           </div>
         </div>
       </div>
