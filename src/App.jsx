@@ -197,7 +197,7 @@ function MainApp() {
     <div className="min-h-screen bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm">
-        <div className="max-w-full mx-auto px-8 py-3 ml-[120px] mt-[-10px] pb-[-20px]">
+        <div className="max-w-full mx-auto px-8 py-3 ml-[120px]">
           <div className="flex justify-center items-center">
             <div className="flex space-x-4 px-4 justify-center items-center">
               {categories
