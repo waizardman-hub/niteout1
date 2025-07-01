@@ -197,7 +197,7 @@ function MainApp() {
     <div className="min-h-screen bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm">
-        <div className="max-w-full mx-auto px-6 py-3 ml-[120px]">
+        <div className="max-w-full mx-auto px-8 py-3 ml-[120px] mt-[-10px] pb-[-20px]">
           <div className="flex justify-center items-center">
             <div className="flex space-x-4 px-4 justify-center items-center">
               {categories
@@ -376,7 +376,7 @@ function MainApp() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px] mr-[120px] -mt-[50px]">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px] mr-[120px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
