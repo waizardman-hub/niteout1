@@ -199,25 +199,6 @@ function MainApp() {
       <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-6 py-3 ml-[120px]">
           <div className="flex justify-center items-center">
-            <button
-              onClick={prevCategory}
-              className="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors mr-4"
-              title="Previous Categories"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
             <div className="flex space-x-4 px-4 justify-center items-center">
               {categories
                 .slice(currentCategoryIndex, currentCategoryIndex + 6)
@@ -234,25 +215,6 @@ function MainApp() {
                   </button>
                 ))}
             </div>
-            <button
-              onClick={nextCategory}
-              className="p-2 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors ml-4"
-              title="Next Categories"
-            >
-              <svg
-                className="w-5 h-5 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
           </div>
         </div>
       </div>
@@ -414,7 +376,7 @@ function MainApp() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px]">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px] mr-[120px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
@@ -591,49 +553,6 @@ function MainApp() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Right Sidebar - Vertical Navigation */}
-        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6 mr-[200px]">
-          <button
-            onClick={prevVideo}
-            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
-            title="Previous Event"
-          >
-            <svg
-              className="w-4 h-4 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 15l7-7 7 7"
-              />
-            </svg>
-          </button>
-
-          <button
-            onClick={nextVideo}
-            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
-            title="Next Event"
-          >
-            <svg
-              className="w-4 h-4 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </button>
         </div>
       </div>
     </div>
