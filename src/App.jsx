@@ -414,7 +414,7 @@ function MainApp() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative">
+        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px]">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
@@ -593,7 +593,48 @@ function MainApp() {
           </div>
         </div>
 
-        
+        {/* Right Sidebar - Vertical Navigation */}
+        <div className="w-20 bg-white flex flex-col items-center justify-center space-y-6 mr-[200px]">
+          <button
+            onClick={prevVideo}
+            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+            title="Previous Event"
+          >
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+          </button>
+
+          <button
+            onClick={nextVideo}
+            className="p-2 bg-gray-800 hover:bg-gray-700 rounded-full transition-colors shadow-lg"
+            title="Next Event"
+          >
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );
