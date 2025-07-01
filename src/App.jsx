@@ -376,7 +376,7 @@ function MainApp() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-6 relative ml-[292px] mr-[120px]">
+        <div className="flex-1 flex items-center justify-center p-4 relative ml-[292px] mr-[120px] h-full">
           {/* Sorting Dropdown */}
           <div className="absolute top-4 right-4 z-10">
             <select
