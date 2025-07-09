@@ -26,7 +26,7 @@ const sampleVideos = [
     location: "Silverbird Galleria, Victoria Island",
     src: "C:\Users\Aspire5\Downloads\Escape.mp4",
     // poster: "https://image.mux.com/icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E/animated.gif?width=320&start=10&end=20",
-    
+
     description: "Experience smooth jazz under the stars with craft cocktails and city views",
     budget: "Low",
     availability: "Yesterday",
@@ -458,8 +458,6 @@ function MainApp() {
                 />
               </video>
 
-              
-
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
                 <div className="text-white flex flex-col items-start space-y-4">
@@ -563,14 +561,54 @@ function MainApp() {
             </div>
           </div>
         </div>
+
+        {/* Right Sidebar - Vertical Navigation */}
+        <div className="fixed right-6 top-1/2 transform -translate-y-1/2 z-20 flex flex-col space-y-4">
+          <button
+            onClick={prevVideo}
+            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg group"
+            title="Previous Event"
+          >
+            <svg
+              className="w-6 h-6 text-white transform group-hover:scale-110 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 15l7-7 7 7"
+              />
+            </svg>
+          </button>
+
+          <button
+            onClick={nextVideo}
+            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg group"
+            title="Next Event"
+          >
+            <svg
+              className="w-6 h-6 text-white transform group-hover:scale-110 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              ```
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );
 }
-
-
-    
-
 
 export default function App() {
   return (
