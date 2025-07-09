@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import MuxPlayer from "@mux/mux-player-react";
+import MuxPlayer from '@mux/mux-player-react';
+
 
 import {
   BrowserRouter as Router,
@@ -23,11 +24,10 @@ const sampleVideos = [
     id: 1,
     title: "Escape Room",
     location: "Silverbird Galleria, Victoria Island",
-    src: "C:UsersAspire5DownloadsEscape.mp4",
+    src: "C:\Users\Aspire5\Downloads\Escape.mp4",
     // poster: "https://image.mux.com/icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E/animated.gif?width=320&start=10&end=20",
-
-    description:
-      "Experience smooth jazz under the stars with craft cocktails and city views",
+    
+    description: "Experience smooth jazz under the stars with craft cocktails and city views",
     budget: "Low",
     availability: "Yesterday",
     eventImages: [
@@ -439,17 +439,26 @@ function MainApp() {
               </div>
 
               {/* Video Element */}
+              <video
+                ref={videoRef}
+                className="w-full h-full object-cover"
+                poster={currentVideo.poster}
+                muted={isMuted}
+                playsInline
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={nextVideo}
+              >
+                <MuxPlayer
+                  playbackId="Ojz11wN2KWh7mz2Mgc2nvatL9KwYHP3M"
+                  metadata={{
+                    video_title: 'Escape',
+                    viewer_user_id: 'Placeholder (optional)',
+                  }}
+                />
+              </video>
 
-              <MuxPlayer
-                playbackId="icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E"
-                loop
-                muted
-                autoplay
-                metadata={{
-                  video_title: "Escape",
-                  viewer_user_id: "Placeholder (optional)",
-                }}
-              />
+              
 
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
@@ -558,6 +567,10 @@ function MainApp() {
     </div>
   );
 }
+
+
+    
+
 
 export default function App() {
   return (
