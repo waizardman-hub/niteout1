@@ -1,4 +1,6 @@
 import { useState, useRef } from "react";
+import MuxPlayer from "@mux/mux-player-react";
+
 import {
   BrowserRouter as Router,
   Routes,
@@ -21,9 +23,9 @@ const sampleVideos = [
     id: 1,
     title: "Escape Room",
     location: "Silverbird Galleria, Victoria Island",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=700&fit=crop",
+    src: "C:UsersAspire5DownloadsEscape.mp4",
+    // poster: "https://image.mux.com/icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E/animated.gif?width=320&start=10&end=20",
+
     description:
       "Experience smooth jazz under the stars with craft cocktails and city views",
     budget: "Low",
@@ -197,7 +199,7 @@ function MainApp() {
     <div className="h-dvh bg-white flex flex-col overflow-hidden">
       {/* Category Navigation Bar */}
       <div className="bg-white shadow-sm">
-        <div className="max-w-full mx-auto px-8 py-3 ml-[120px]">
+        <div className="max-w-full mx-auto px-8 py-1 ml-[120px]">
           <div className="flex justify-center items-center">
             <div className="flex space-x-4 px-4 justify-center items-center">
               {categories
@@ -396,7 +398,7 @@ function MainApp() {
 
           <div className="w-full max-w-md mx-auto">
             {/* Video Player */}
-            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[90vh]">
+            <div className="relative bg-black rounded-3xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[90vh]">
               {/* Top Controls */}
               <div className="absolute top-0 left-0 right-0 z-30 p-4">
                 <div className="flex items-center justify-between">
@@ -437,19 +439,17 @@ function MainApp() {
               </div>
 
               {/* Video Element */}
-              <video
-                ref={videoRef}
-                className="w-full h-full object-cover"
-                poster={currentVideo.poster}
-                muted={isMuted}
-                playsInline
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={nextVideo}
-              >
-                <source src={currentVideo.src} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+
+              <MuxPlayer
+                playbackId="icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E"
+                loop
+                muted
+                autoplay
+                metadata={{
+                  video_title: "Escape",
+                  viewer_user_id: "Placeholder (optional)",
+                }}
+              />
 
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
