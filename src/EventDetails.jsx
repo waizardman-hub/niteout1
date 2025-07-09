@@ -1,4 +1,3 @@
-
 import { useParams, useNavigate } from "react-router-dom";
 import {
   FiArrowLeft,
@@ -175,7 +174,7 @@ export default function EventDetails() {
     <div className="h-dvh bg-gray-50 overflow-auto">
       {/* Header */}
       <div className="bg-white shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4">
+        <div className="max-w-6xl mx-auto px-4 lg:px-6 py-4">
           <button
             onClick={() => navigate("/")}
             className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors"
@@ -187,7 +186,7 @@ export default function EventDetails() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="max-w-6xl mx-auto px-4 lg:px-6 py-4 lg:py-8">
         {/* Hero Section */}
         <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-8">
           <div className="aspect-video">
@@ -197,10 +196,10 @@ export default function EventDetails() {
               className="w-full h-full object-cover"
             />
           </div>
-          
+
           {/* Event Info Bar */}
-          <div className="p-6 border-b">
-            <div className="flex justify-between items-start">
+          <div className="p-4 lg:p-6 border-b">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center space-y-4 lg:space-y-0">
               <div>
                 <h1 className="text-2xl font-bold text-red-500 mb-1">
                   {event.cost}
@@ -219,9 +218,9 @@ export default function EventDetails() {
                 </p>
               </div>
             </div>
-            
+
             {/* Quick Stats */}
-            <div className="flex space-x-4 mt-4">
+            <div className="flex flex-wrap gap-2 lg:space-x-4 mt-4">
               <div className="flex items-center space-x-1 px-3 py-1 bg-gray-100 rounded-full">
                 <FiUsers className="w-4 h-4 text-gray-600" />
                 <span className="text-sm text-gray-700">{event.attendance}</span>
@@ -243,7 +242,7 @@ export default function EventDetails() {
           <h3 className="text-lg font-semibold text-gray-800 mb-4">
             Reasons to book it from NiteOut
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="flex items-center space-x-3 p-3 border rounded-lg">
               <FiShield className="w-5 h-5 text-red-500" />
               <span className="text-sm text-gray-700">Booking returned if not suitable.</span>
@@ -275,10 +274,10 @@ export default function EventDetails() {
               </button>
             </div>
           </div>
-          
+
           {/* Details Grid */}
           <div className="p-6">
-            <div className="grid grid-cols-2 md:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-6">
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiUsers className="w-5 h-5 text-red-500" />
@@ -286,7 +285,7 @@ export default function EventDetails() {
                 <p className="text-sm font-medium text-gray-800">{event.attendance.split(' ')[0]}</p>
                 <p className="text-xs text-gray-500">Attendance</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiCalendar className="w-5 h-5 text-red-500" />
@@ -294,7 +293,7 @@ export default function EventDetails() {
                 <p className="text-sm font-medium text-gray-800">{event.duration.split(' ')[0]}</p>
                 <p className="text-xs text-gray-500">Duration</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiClock className="w-5 h-5 text-red-500" />
@@ -302,7 +301,7 @@ export default function EventDetails() {
                 <p className="text-sm font-medium text-gray-800">{event.condition}</p>
                 <p className="text-xs text-gray-500">Event Type</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiTag className="w-5 h-5 text-red-500" />
@@ -310,7 +309,7 @@ export default function EventDetails() {
                 <p className="text-sm font-medium text-gray-800">{event.nextEvent.split(' ')[2] || '2024'}</p>
                 <p className="text-xs text-gray-500">Year</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiMapPin className="w-5 h-5 text-red-500" />
@@ -318,7 +317,7 @@ export default function EventDetails() {
                 <p className="text-sm font-medium text-gray-800">{event.capacity.split(' ')[0]}</p>
                 <p className="text-xs text-gray-500">Capacity</p>
               </div>
-              
+
               <div className="text-center">
                 <div className="flex items-center justify-center mb-2">
                   <FiCheckCircle className="w-5 h-5 text-red-500" />
@@ -327,34 +326,34 @@ export default function EventDetails() {
                 <p className="text-xs text-gray-500">Location</p>
               </div>
             </div>
-            
+
             {/* Second Row */}
-            <div className="grid grid-cols-2 md:grid-cols-6 gap-6 mt-6 pt-6 border-t">
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-6 mt-4 lg:mt-6 pt-4 lg:pt-6 border-t">
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">{event.contactInfo.organizer}</p>
                 <p className="text-xs text-gray-500">Organizer</p>
               </div>
-              
+
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">{event.category}</p>
                 <p className="text-xs text-gray-500">Category</p>
               </div>
-              
+
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">{event.condition}</p>
                 <p className="text-xs text-gray-500">Event Level</p>
               </div>
-              
+
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">{event.verified ? 'Yes' : 'No'}</p>
                 <p className="text-xs text-gray-500">Verified</p>
               </div>
-              
+
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">{event.category}</p>
                 <p className="text-xs text-gray-500">Event Type</p>
               </div>
-              
+
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-800">Premium</p>
                 <p className="text-xs text-gray-500">Package</p>
@@ -376,7 +375,7 @@ export default function EventDetails() {
               View All
             </button>
           </div>
-          
+
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
               <span className="text-gray-700">Event Description</span>
