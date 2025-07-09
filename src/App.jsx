@@ -199,7 +199,7 @@ function MainApp() {
       <div className="bg-white shadow-sm">
         <div className="max-w-full mx-auto px-4 lg:px-8 py-1 lg:ml-[120px]">
           <div className="flex justify-center items-center">
-            <div className="flex space-x-2 lg:space-x-4 px-2 lg:px-4 justify-center items-center overflow-x-auto"></div>
+            <div className="flex space-x-2 lg:space-x-4 px-2 lg:px-4 justify-center items-center overflow-x-auto">
               {categories
                 .slice(currentCategoryIndex, currentCategoryIndex + 6)
                 .map((category, index) => (
