@@ -155,7 +155,7 @@ export default function EventDetails() {
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="h-dvh bg-white flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
             Event not found
@@ -172,7 +172,7 @@ export default function EventDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="h-dvh bg-gray-50 overflow-auto">
       {/* Header */}
       <div className="bg-white shadow-sm">
         <div className="max-w-6xl mx-auto px-6 py-4">
