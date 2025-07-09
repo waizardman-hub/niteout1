@@ -22,6 +22,10 @@ import EventDetails from "./EventDetails";
 const sampleVideos = [
   {
     id: 1,
+    'playbackId="icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E",
+    metadata={{
+      video_title: 'Escape',
+      viewer_user_id: 'Placeholder (optional)',
     title: "Escape Room",
     location: "Silverbird Galleria, Victoria Island",
     src: "C:\Users\Aspire5\Downloads\Escape.mp4",
@@ -38,6 +42,7 @@ const sampleVideos = [
   },
   {
     id: 2,
+    
     title: "Outdoor Movie Night",
     location: "Multi Venue",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
@@ -439,24 +444,17 @@ function MainApp() {
               </div>
 
               {/* Video Element */}
-              <video
-                ref={videoRef}
-                className="w-full h-full object-cover"
-                poster={currentVideo.poster}
-                muted={isMuted}
-                playsInline
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={nextVideo}
-              >
+              
                 <MuxPlayer
-                  playbackId="Ojz11wN2KWh7mz2Mgc2nvatL9KwYHP3M"
+                  autoplay
+                  loop
+                  muted
+                  playbackId="{sampleVideos.map((video) => video.playbackID)}"
                   metadata={{
                     video_title: 'Escape',
                     viewer_user_id: 'Placeholder (optional)',
                   }}
                 />
-              </video>
 
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
