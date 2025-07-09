@@ -22,15 +22,11 @@ import EventDetails from "./EventDetails";
 const sampleVideos = [
   {
     id: 1,
-    'playbackId="icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E",
-    metadata={{
-      video_title: 'Escape',
-      viewer_user_id: 'Placeholder (optional)',
+    playbackId: "icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E",
     title: "Escape Room",
     location: "Silverbird Galleria, Victoria Island",
     src: "C:\Users\Aspire5\Downloads\Escape.mp4",
-    // poster: "https://image.mux.com/icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E/animated.gif?width=320&start=10&end=20",
-
+    poster: "https://image.mux.com/icWAtcMmEFSf9X1ZYpRIn8lW9a85q87W38CMj4CW0100E/animated.gif?width=320&start=10&end=20",
     description: "Experience smooth jazz under the stars with craft cocktails and city views",
     budget: "Low",
     availability: "Yesterday",
@@ -42,14 +38,12 @@ const sampleVideos = [
   },
   {
     id: 2,
-    
+    playbackId: "cqkrNbBj02eHgErt2F4vYsV21GfMDcY5GFikLWkFNr9A",
     title: "Outdoor Movie Night",
     location: "Multi Venue",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=700&fit=crop",
-    description:
-      "Over 20 food trucks featuring international cuisine from around the world",
+    poster: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=700&fit=crop",
+    description: "Over 20 food trucks featuring international cuisine from around the world",
     budget: "Low",
     availability: "25th April, 2025",
     eventImages: [
@@ -60,13 +54,12 @@ const sampleVideos = [
   },
   {
     id: 3,
+    playbackId: "Wl2ItchMZT7v3ZUuuwYuhuXU5bjjFwYGxT5HBhW53HI",
     title: "3D Hand Casting",
     location: "25, Ogunlana Drive, Surulere",
     src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    poster:
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=700&fit=crop",
-    description:
-      "Contemporary art exhibition with wine reception and artist meet & greet",
+    poster: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=700&fit=crop",
+    description: "Contemporary art exhibition with wine reception and artist meet & greet",
     budget: "Low",
     availability: "Yesterday",
     eventImages: [
@@ -444,17 +437,16 @@ function MainApp() {
               </div>
 
               {/* Video Element */}
-              
-                <MuxPlayer
-                  autoplay
-                  loop
-                  muted
-                  playbackId="{sampleVideos.map((video) => video.playbackID)}"
-                  metadata={{
-                    video_title: 'Escape',
-                    viewer_user_id: 'Placeholder (optional)',
-                  }}
-                />
+              <MuxPlayer
+                autoPlay
+                loop
+                muted
+                playbackId={currentVideo.playbackId}
+                metadata={{
+                  video_title: currentVideo.title,
+                  viewer_user_id: 'user-' + currentVideo.id,
+                }}
+              />
 
               {/* Bottom Info */}
               <div className="absolute bottom-0 left-0 right-0 p-6 pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
