@@ -89,6 +89,8 @@ function MainApp() {
   const [sortBy, setSortBy] = useState("latest");
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [swipeDirection, setSwipeDirection] = useState(null);
 
   // Sort videos based on selected criteria
   const getSortedVideos = () => {
@@ -156,19 +158,35 @@ function MainApp() {
   };
 
   const nextVideo = () => {
-    setCurrentVideoIndex((prevIndex) =>
-      prevIndex === sortedVideos.length - 1 ? 0 : prevIndex + 1,
-    );
-    setCurrentImageIndex(0); // Reset image index when video changes
-    setIsPlaying(false);
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setSwipeDirection('up');
+    
+    setTimeout(() => {
+      setCurrentVideoIndex((prevIndex) =>
+        prevIndex === sortedVideos.length - 1 ? 0 : prevIndex + 1,
+      );
+      setCurrentImageIndex(0); // Reset image index when video changes
+      setIsPlaying(false);
+      setSwipeDirection(null);
+      setIsAnimating(false);
+    }, 150);
   };
 
   const prevVideo = () => {
-    setCurrentVideoIndex((prevIndex) =>
-      prevIndex === 0 ? sortedVideos.length - 1 : prevIndex - 1,
-    );
-    setCurrentImageIndex(0); // Reset image index when video changes
-    setIsPlaying(false);
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setSwipeDirection('down');
+    
+    setTimeout(() => {
+      setCurrentVideoIndex((prevIndex) =>
+        prevIndex === 0 ? sortedVideos.length - 1 : prevIndex - 1,
+      );
+      setCurrentImageIndex(0); // Reset image index when video changes
+      setIsPlaying(false);
+      setSwipeDirection(null);
+      setIsAnimating(false);
+    }, 150);
   };
 
   const nextImage = () => {
@@ -197,20 +215,22 @@ function MainApp() {
 
   // Touch handlers for mobile swipe navigation
   const handleTouchStart = (e) => {
+    if (isAnimating) return;
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientY);
   };
 
   const handleTouchMove = (e) => {
+    if (isAnimating) return;
     setTouchEnd(e.targetTouches[0].clientY);
   };
 
   const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
+    if (!touchStart || !touchEnd || isAnimating) return;
     
     const distance = touchStart - touchEnd;
-    const isUpSwipe = distance > 50;
-    const isDownSwipe = distance < -50;
+    const isUpSwipe = distance > 80; // Increased threshold for better UX
+    const isDownSwipe = distance < -80;
 
     if (isUpSwipe) {
       nextVideo();
@@ -218,6 +238,10 @@ function MainApp() {
     if (isDownSwipe) {
       prevVideo();
     }
+    
+    // Reset touch states
+    setTouchStart(null);
+    setTouchEnd(null);
   };
 
   return (
@@ -425,7 +449,11 @@ function MainApp() {
           <div className="w-full h-full lg:max-w-md lg:mx-auto">
             {/* Video Player */}
             <div 
-              className="relative bg-black h-full lg:rounded-3xl overflow-hidden shadow-2xl lg:aspect-[9/16] lg:max-h-[90vh]"
+              className={`relative bg-black h-full lg:rounded-3xl overflow-hidden shadow-2xl lg:aspect-[9/16] lg:max-h-[90vh] transition-all duration-300 ease-out ${
+                swipeDirection === 'up' ? 'transform -translate-y-2 opacity-90' : 
+                swipeDirection === 'down' ? 'transform translate-y-2 opacity-90' : 
+                'transform translate-y-0 opacity-100'
+              }`}
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -580,7 +608,8 @@ function MainApp() {
         <div className="hidden lg:flex fixed right-6 top-1/2 transform -translate-y-1/2 z-20 flex-col space-y-4">
           <button
             onClick={prevVideo}
-            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg group"
+            disabled={isAnimating}
+            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-all shadow-lg group disabled:opacity-50 disabled:cursor-not-allowed"
             title="Previous Event"
           >
             <svg
@@ -600,7 +629,8 @@ function MainApp() {
 
           <button
             onClick={nextVideo}
-            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg group"
+            disabled={isAnimating}
+            className="p-4 bg-red-500 hover:bg-red-600 rounded-full transition-all shadow-lg group disabled:opacity-50 disabled:cursor-not-allowed"
             title="Next Event"
           >
             <svg
@@ -623,13 +653,15 @@ function MainApp() {
         <div className="lg:hidden absolute inset-0 z-10 flex flex-col">
           <button
             onClick={prevVideo}
-            className="w-full h-1/3 bg-transparent focus:outline-none"
+            disabled={isAnimating}
+            className="w-full h-1/3 bg-transparent focus:outline-none disabled:opacity-50"
             title="Previous Event"
           />
           <div className="w-full h-1/3" />
           <button
             onClick={nextVideo}
-            className="w-full h-1/3 bg-transparent focus:outline-none"
+            disabled={isAnimating}
+            className="w-full h-1/3 bg-transparent focus:outline-none disabled:opacity-50"
             title="Next Event"
           />
         </div>
