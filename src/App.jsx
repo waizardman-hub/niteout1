@@ -87,6 +87,8 @@ function MainApp() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentCategoryIndex, setCurrentCategoryIndex] = useState(0);
   const [sortBy, setSortBy] = useState("latest");
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
 
   // Sort videos based on selected criteria
   const getSortedVideos = () => {
@@ -191,6 +193,31 @@ function MainApp() {
     setCurrentCategoryIndex((prevIndex) =>
       prevIndex === 0 ? categories.length - 1 : prevIndex - 1,
     );
+  };
+
+  // Touch handlers for mobile swipe navigation
+  const handleTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientY);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientY);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    
+    const distance = touchStart - touchEnd;
+    const isUpSwipe = distance > 50;
+    const isDownSwipe = distance < -50;
+
+    if (isUpSwipe) {
+      nextVideo();
+    }
+    if (isDownSwipe) {
+      prevVideo();
+    }
   };
 
   return (
@@ -418,7 +445,12 @@ function MainApp() {
 
           <div className="w-full h-full lg:max-w-md lg:mx-auto">
             {/* Video Player */}
-            <div className="relative bg-black h-full lg:rounded-3xl overflow-hidden shadow-2xl lg:aspect-[9/16] lg:max-h-[90vh]">
+            <div 
+              className="relative bg-black h-full lg:rounded-3xl overflow-hidden shadow-2xl lg:aspect-[9/16] lg:max-h-[90vh]"
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
               {/* Top Controls - Mobile Optimized */}
               <div className="absolute top-0 left-0 right-0 z-30 p-3 lg:p-4">
                 <div className="flex items-center justify-between">
@@ -608,17 +640,17 @@ function MainApp() {
           </button>
         </div>
         
-        {/* Mobile Navigation - Side swipe areas */}
-        <div className="lg:hidden absolute inset-0 z-10 flex">
+        {/* Mobile Navigation - Vertical swipe areas */}
+        <div className="lg:hidden absolute inset-0 z-10 flex flex-col">
           <button
             onClick={prevVideo}
-            className="w-1/3 h-full bg-transparent focus:outline-none"
+            className="w-full h-1/3 bg-transparent focus:outline-none"
             title="Previous Event"
           />
-          <div className="w-1/3 h-full" />
+          <div className="w-full h-1/3" />
           <button
             onClick={nextVideo}
-            className="w-1/3 h-full bg-transparent focus:outline-none"
+            className="w-full h-1/3 bg-transparent focus:outline-none"
             title="Next Event"
           />
         </div>
