@@ -244,20 +244,20 @@ function MainApp() {
         </div>
       </div>
 
-      {/* Category Navigation Bar - Mobile Optimized */}
-      <div className="bg-black border-b border-gray-800 lg:bg-white lg:shadow-sm">
-        <div className="max-w-full mx-auto px-4 lg:px-8 py-2 lg:ml-[120px]">
-          <div className="flex justify-center items-center lg:justify-start">
-            <div className="flex space-x-3 lg:space-x-4 px-2 lg:px-4 justify-center items-center overflow-x-auto">
+      {/* Category Navigation Bar - Desktop Only */}
+      <div className="hidden lg:block bg-white shadow-sm">
+        <div className="max-w-full mx-auto px-8 py-2 ml-[120px]">
+          <div className="flex justify-start items-center">
+            <div className="flex space-x-4 px-4 justify-center items-center overflow-x-auto">
               {categories
                 .slice(currentCategoryIndex, currentCategoryIndex + 6)
                 .map((category, index) => (
                   <button
                     key={currentCategoryIndex + index}
-                    className={`rounded-full min-w-fit px-4 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                    className={`rounded-full min-w-fit px-4 py-2 text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                       currentCategoryIndex + index === 1
                         ? "bg-red-500 text-white"
-                        : "bg-gray-800 text-gray-300 lg:bg-white lg:text-gray-800 lg:border lg:border-gray-200 hover:bg-gray-700 lg:hover:bg-gray-50"
+                        : "bg-white text-gray-800 border border-gray-200 hover:bg-gray-50"
                     }`}
                   >
                     {category}
