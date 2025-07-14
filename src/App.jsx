@@ -194,21 +194,43 @@ function MainApp() {
   };
 
   return (
-    <div className="h-dvh bg-white flex flex-col overflow-hidden">
-      {/* Category Navigation Bar */}
-      <div className="bg-white shadow-sm">
-        <div className="max-w-full mx-auto px-4 lg:px-8 py-1 lg:ml-[120px]">
-          <div className="flex justify-center items-center">
-            <div className="flex space-x-2 lg:space-x-4 px-2 lg:px-4 justify-center items-center overflow-x-auto">
+    <div className="h-dvh bg-black flex flex-col overflow-hidden">
+      {/* Mobile Top Header */}
+      <div className="lg:hidden bg-black text-white p-4 flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+            <span className="text-white font-bold text-sm">N</span>
+          </div>
+          <span className="font-semibold text-lg">NiteOut</span>
+        </div>
+        <div className="flex items-center space-x-4">
+          <button className="p-2">
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+            </svg>
+          </button>
+          <button className="p-2">
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* Category Navigation Bar - Mobile Optimized */}
+      <div className="bg-black border-b border-gray-800 lg:bg-white lg:shadow-sm">
+        <div className="max-w-full mx-auto px-4 lg:px-8 py-2 lg:ml-[120px]">
+          <div className="flex justify-center items-center lg:justify-start">
+            <div className="flex space-x-3 lg:space-x-4 px-2 lg:px-4 justify-center items-center overflow-x-auto">
               {categories
                 .slice(currentCategoryIndex, currentCategoryIndex + 6)
                 .map((category, index) => (
                   <button
                     key={currentCategoryIndex + index}
-                    className={`rounded-md min-w-fit w-20 lg:w-24 bg-white text-gray-800 border border-gray-200 flex py-2 lg:py-3 px-1 lg:px-2 gap-1 lg:gap-2 items-center justify-center cursor-pointer transition-all duration-200 hover:bg-gray-50 whitespace-nowrap text-xs lg:text-sm ${
+                    className={`rounded-full min-w-fit px-4 py-1.5 lg:py-2 text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                       currentCategoryIndex + index === 1
-                        ? "bg-green-500 text-white border-red-500 hover:bg-red-600"
-                        : ""
+                        ? "bg-red-500 text-white"
+                        : "bg-gray-800 text-gray-300 lg:bg-white lg:text-gray-800 lg:border lg:border-gray-200 hover:bg-gray-700 lg:hover:bg-gray-50"
                     }`}
                   >
                     {category}
@@ -219,8 +241,8 @@ function MainApp() {
         </div>
       </div>
 
-      {/* Main Content - One Page Layout */}
-      <div className="flex-1 flex bg-white relative">
+      {/* Main Content - Mobile First Layout */}
+      <div className="flex-1 flex bg-black lg:bg-white relative overflow-hidden">
         {/* Left Sidebar Navigation */}
         <div className="hidden lg:block w-full max-w-[222px] ml-auto pt-6 fixed h-screen top-0 left-[120px] z-10 border-r border-gray-200 pr-4 overflow-auto bg-white flex flex-col items-start space-y-4">
           <div className="flex flex-col space-y-4 px-2 pr-[18px]">
@@ -376,16 +398,16 @@ function MainApp() {
         </div>
 
         {/* Center Video Player Area */}
-        <div className="flex-1 flex items-center justify-center p-2 lg:p-4 relative lg:ml-[292px] lg:mr-[120px] h-full">
-          {/* Sorting Dropdown */}
-          <div className="absolute top-2 lg:top-4 right-2 lg:right-4 z-10">
+        <div className="flex-1 flex items-center justify-center relative lg:ml-[292px] lg:mr-[120px] h-full">
+          {/* Mobile Sorting Dropdown */}
+          <div className="absolute top-2 right-2 z-10 lg:top-4 lg:right-4">
             <select
               value={sortBy}
               onChange={(e) => {
                 setSortBy(e.target.value);
                 setCurrentVideoIndex(0);
               }}
-              className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm"
+              className="px-3 py-1.5 bg-gray-800 text-white border border-gray-600 rounded-lg text-xs lg:text-sm font-medium hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 lg:bg-white lg:text-gray-700 lg:border-gray-300"
             >
               <option value="latest">Latest</option>
               <option value="oldest">Oldest</option>
@@ -394,42 +416,42 @@ function MainApp() {
             </select>
           </div>
 
-          <div className="w-full max-w-sm lg:max-w-md mx-auto">
+          <div className="w-full h-full lg:max-w-md lg:mx-auto">
             {/* Video Player */}
-            <div className="relative bg-black rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl aspect-[9/16] max-h-[85vh] lg:max-h-[90vh]">
-              {/* Top Controls */}
-              <div className="absolute top-0 left-0 right-0 z-30 p-2 lg:p-4">
+            <div className="relative bg-black h-full lg:rounded-3xl overflow-hidden shadow-2xl lg:aspect-[9/16] lg:max-h-[90vh]">
+              {/* Top Controls - Mobile Optimized */}
+              <div className="absolute top-0 left-0 right-0 z-30 p-3 lg:p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={handleShare}
-                      className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                      className="p-2 bg-black bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
                       title="Share"
                     >
-                      <FiShare2 className="w-5 h-5 text-white" />
+                      <FiShare2 className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
                     </button>
                     <button
                       onClick={toggleBookmark}
                       className={`p-2 rounded-full transition-all backdrop-blur-sm ${
                         isBookmarked
-                          ? "bg-blue-500 hover:bg-blue-600"
-                          : "bg-black bg-opacity-40 hover:bg-opacity-60"
+                          ? "bg-red-500 hover:bg-red-600"
+                          : "bg-black bg-opacity-50 hover:bg-opacity-70"
                       }`}
                       title="Bookmark"
                     >
-                      <FiBookmark className="w-5 h-5 text-white" />
+                      <FiBookmark className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
                     </button>
                   </div>
                   <div>
                     <button
                       onClick={toggleMute}
-                      className="p-2 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                      className="p-2 bg-black bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
                       title={isMuted ? "Unmute" : "Mute"}
                     >
                       {isMuted ? (
-                        <FiVolumeX className="w-5 h-5 text-white" />
+                        <FiVolumeX className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
                       ) : (
-                        <FiVolume2 className="w-5 h-5 text-white" />
+                        <FiVolume2 className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
                       )}
                     </button>
                   </div>
@@ -448,43 +470,34 @@ function MainApp() {
                 }}
               />
 
-              {/* Bottom Info */}
-              <div className="absolute bottom-0 left-0 right-0 p-3 lg:p-6 pb-[12px] lg:pb-[18px] bg-gradient-to-t from-black via-black via-opacity-80 to-transparent">
-                <div className="text-white flex flex-col items-start space-y-4">
+              {/* Bottom Info - Mobile Optimized */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-6 pb-4 lg:pb-[18px] bg-gradient-to-t from-black via-black/90 to-transparent">
+                <div className="text-white flex flex-col items-start space-y-3 lg:space-y-4">
                   {/* Basic Event Information */}
                   <div className="w-full">
-                    <div className="font-bold text-sm lg:text-base mb-1 lg:mb-2">
+                    <div className="font-bold text-lg lg:text-xl mb-2">
                       {currentVideo.title}
                     </div>
-                    <div className="text-xs lg:text-sm text-gray-300 mb-1 lg:mb-2">
-                      Event Budget: {currentVideo.budget}
+                    <div className="text-sm lg:text-base text-gray-300 mb-1">
+                      {currentVideo.location}
                     </div>
-                    <div className="text-xs lg:text-sm text-gray-300 mb-1 lg:mb-2">
-                      Location: {currentVideo.location}
-                    </div>
-                    <div className="text-xs lg:text-sm text-gray-300 mb-2 lg:mb-3">
-                      Last Seen: {currentVideo.availability}
+                    <div className="text-xs lg:text-sm text-gray-400 mb-3">
+                      Budget: {currentVideo.budget} • Available: {currentVideo.availability}
                     </div>
                     <button
                       onClick={() => navigate(`/event/${currentVideo.id}`)}
-                      className="px-3 lg:px-4 py-1.5 lg:py-2 text-white text-xs lg:text-sm font-medium rounded-lg transition-all hover:bg-white hover:bg-opacity-20"
-                      style={{
-                        color: "rgb(255, 255, 255)",
-                        background: "rgba(255, 255, 255, 0.1)",
-                        backdropFilter: "blur(2px)",
-                        transition: "0.3s",
-                      }}
+                      className="px-4 py-2 text-white text-sm font-medium rounded-lg bg-white/20 hover:bg-white/30 transition-all backdrop-blur-sm border border-white/30"
                     >
-                      Event Details
+                      View Details
                     </button>
                   </div>
 
-                  {/* Event Image Section */}
-                  <div className="w-full">
+                  {/* Event Image Section - Mobile Simplified */}
+                  <div className="w-full lg:block">
                     <div className="flex items-center justify-start space-x-2">
                       <button
                         onClick={prevImage}
-                        className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                        className="p-1.5 bg-black/50 rounded-full hover:bg-black/70 transition-all backdrop-blur-sm"
                       >
                         <svg
                           className="w-3 h-3 text-white"
@@ -502,10 +515,10 @@ function MainApp() {
                       </button>
 
                       <div className="flex space-x-2">
-                        {currentVideo.eventImages.map((image, index) => (
+                        {currentVideo.eventImages.slice(0, 3).map((image, index) => (
                           <div
                             key={index}
-                            className="w-[60px] lg:w-[80px] h-[24px] lg:h-[32px] rounded overflow-hidden bg-gray-800"
+                            className="w-12 h-8 lg:w-[80px] lg:h-[32px] rounded overflow-hidden bg-gray-800"
                           >
                             <img
                               src={image}
@@ -518,7 +531,7 @@ function MainApp() {
 
                       <button
                         onClick={nextImage}
-                        className="p-1 bg-black bg-opacity-40 rounded-full hover:bg-opacity-60 transition-all backdrop-blur-sm"
+                        className="p-1.5 bg-black/50 rounded-full hover:bg-black/70 transition-all backdrop-blur-sm"
                       >
                         <svg
                           className="w-3 h-3 text-white"
@@ -537,12 +550,12 @@ function MainApp() {
                     </div>
                   </div>
 
-                  {/* Booking Buttons */}
-                  <div className="w-full flex justify-start space-x-1 lg:space-x-2">
-                    <button className="flex-1 max-h-10 lg:max-h-12 rounded-lg bg-red-500 py-2 lg:py-3 px-1 lg:px-2 flex items-center justify-center text-center text-sm lg:text-lg font-semibold cursor-pointer gap-1 lg:gap-2 text-white hover:bg-red-600 transition-colors">
+                  {/* Booking Buttons - Mobile Optimized */}
+                  <div className="w-full flex space-x-3 lg:space-x-2">
+                    <button className="flex-1 h-12 lg:h-12 rounded-lg bg-red-500 flex items-center justify-center text-white font-semibold text-base lg:text-lg hover:bg-red-600 transition-colors">
                       Book Now
                     </button>
-                    <button className="flex-1 px-1 lg:px-2 py-2 bg-transparent hover:bg-white hover:bg-opacity-10 text-white font-medium rounded-lg transition-colors text-xs lg:text-sm border border-white border-opacity-50">
+                    <button className="flex-1 h-12 bg-transparent hover:bg-white/10 text-white font-medium rounded-lg transition-colors text-base lg:text-sm border border-white/50">
                       Call to Book
                     </button>
                   </div>
@@ -585,7 +598,6 @@ function MainApp() {
               stroke="currentColor"
               viewBox="0 0 24 24"
             >
-              ```
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -596,47 +608,31 @@ function MainApp() {
           </button>
         </div>
         
-        {/* Mobile Navigation - Bottom */}
-        <div className="lg:hidden fixed bottom-4 left-1/2 transform -translate-x-1/2 z-20 flex space-x-4">
+        {/* Mobile Navigation - Side swipe areas */}
+        <div className="lg:hidden absolute inset-0 z-10 flex">
           <button
             onClick={prevVideo}
-            className="p-3 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg"
+            className="w-1/3 h-full bg-transparent focus:outline-none"
             title="Previous Event"
-          >
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-
+          />
+          <div className="w-1/3 h-full" />
           <button
             onClick={nextVideo}
-            className="p-3 bg-red-500 hover:bg-red-600 rounded-full transition-colors shadow-lg"
+            className="w-1/3 h-full bg-transparent focus:outline-none"
             title="Next Event"
-          >
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
+          />
+        </div>
+
+        {/* Mobile Navigation Indicators */}
+        <div className="lg:hidden fixed right-4 top-1/2 transform -translate-y-1/2 z-20 flex flex-col space-y-2">
+          {sortedVideos.map((_, index) => (
+            <div
+              key={index}
+              className={`w-1 h-6 rounded-full transition-all ${
+                index === currentVideoIndex ? 'bg-white' : 'bg-white/30'
+              }`}
+            />
+          ))}
         </div>
       </div>
     </div>
