@@ -170,7 +170,7 @@ function MainApp() {
       setIsPlaying(false);
       setSwipeDirection(null);
       setIsAnimating(false);
-    }, 150);
+    }, 200);
   };
 
   const prevVideo = () => {
@@ -186,7 +186,7 @@ function MainApp() {
       setIsPlaying(false);
       setSwipeDirection(null);
       setIsAnimating(false);
-    }, 150);
+    }, 200);
   };
 
   const nextImage = () => {
@@ -229,8 +229,8 @@ function MainApp() {
     if (!touchStart || !touchEnd || isAnimating) return;
     
     const distance = touchStart - touchEnd;
-    const isUpSwipe = distance > 80; // Increased threshold for better UX
-    const isDownSwipe = distance < -80;
+    const isUpSwipe = distance > 50; // Reduced threshold for more responsive swiping
+    const isDownSwipe = distance < -50;
 
     if (isUpSwipe) {
       nextVideo();
