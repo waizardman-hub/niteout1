@@ -161,7 +161,7 @@ function MainApp() {
     if (isAnimating) return;
     setIsAnimating(true);
     setSwipeDirection('up');
-    
+
     setTimeout(() => {
       setCurrentVideoIndex((prevIndex) =>
         prevIndex === sortedVideos.length - 1 ? 0 : prevIndex + 1,
@@ -177,7 +177,7 @@ function MainApp() {
     if (isAnimating) return;
     setIsAnimating(true);
     setSwipeDirection('down');
-    
+
     setTimeout(() => {
       setCurrentVideoIndex((prevIndex) =>
         prevIndex === 0 ? sortedVideos.length - 1 : prevIndex - 1,
@@ -227,7 +227,7 @@ function MainApp() {
 
   const handleTouchEnd = () => {
     if (!touchStart || !touchEnd || isAnimating) return;
-    
+
     const distance = touchStart - touchEnd;
     const isUpSwipe = distance > 50; // Reduced threshold for more responsive swiping
     const isDownSwipe = distance < -50;
@@ -238,7 +238,7 @@ function MainApp() {
     if (isDownSwipe) {
       prevVideo();
     }
-    
+
     // Reset touch states
     setTouchStart(null);
     setTouchEnd(null);
@@ -464,7 +464,7 @@ function MainApp() {
                   <div className="flex items-center space-x-2">
                     <button
                       onClick={handleShare}
-                      className="p-2 bg-black bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
+                      className="p-2 bg-gray-800 bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
                       title="Share"
                     >
                       <FiShare2 className="w-4 h-4 lg:w-5 lg:h-5 text-white" />
@@ -474,7 +474,7 @@ function MainApp() {
                       className={`p-2 rounded-full transition-all backdrop-blur-sm ${
                         isBookmarked
                           ? "bg-red-500 hover:bg-red-600"
-                          : "bg-black bg-opacity-50 hover:bg-opacity-70"
+                          : "bg-gray-800 bg-opacity-50 hover:bg-opacity-70"
                       }`}
                       title="Bookmark"
                     >
@@ -484,7 +484,7 @@ function MainApp() {
                   <div>
                     <button
                       onClick={toggleMute}
-                      className="p-2 bg-black bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
+                      className="p-2 bg-gray-800 bg-opacity-50 rounded-full hover:bg-opacity-70 transition-all backdrop-blur-sm"
                       title={isMuted ? "Unmute" : "Mute"}
                     >
                       {isMuted ? (
@@ -510,7 +510,7 @@ function MainApp() {
               />
 
               {/* Bottom Info - Mobile Optimized */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-6 pb-4 lg:pb-[18px] bg-gradient-to-t from-black via-black/90 to-transparent">
+              <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent p-4 lg:p-6">
                 <div className="text-white flex flex-col items-start space-y-3 lg:space-y-4">
                   {/* Basic Event Information */}
                   <div className="w-full">
@@ -536,7 +536,7 @@ function MainApp() {
                     <div className="flex items-center justify-start space-x-2">
                       <button
                         onClick={prevImage}
-                        className="p-1.5 bg-black/50 rounded-full hover:bg-black/70 transition-all backdrop-blur-sm"
+                        className="p-1.5 bg-gray-800/50 rounded-full hover:bg-gray-800/70 transition-all backdrop-blur-sm"
                       >
                         <svg
                           className="w-3 h-3 text-white"
@@ -570,7 +570,7 @@ function MainApp() {
 
                       <button
                         onClick={nextImage}
-                        className="p-1.5 bg-black/50 rounded-full hover:bg-black/70 transition-all backdrop-blur-sm"
+                        className="p-1.5 bg-gray-800/50 rounded-full hover:bg-gray-800/70 transition-all backdrop-blur-sm"
                       >
                         <svg
                           className="w-3 h-3 text-white"
@@ -648,7 +648,7 @@ function MainApp() {
             </svg>
           </button>
         </div>
-        
+
         {/* Mobile Navigation - Vertical swipe areas */}
         <div className="lg:hidden absolute inset-0 z-10 flex flex-col">
           <button
@@ -666,7 +666,7 @@ function MainApp() {
           />
         </div>
 
-        
+
       </div>
     </div>
   );
