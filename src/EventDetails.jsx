@@ -25,14 +25,14 @@ const sampleVideos = [
     highlights:
       "Experience smooth jazz under the stars with craft cocktails and city views",
     cost: "₦58,000",
-    nextEvent: "Yesterday",
+    nextEvent: "{date}",
     eventImages: [
       "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=250&h=100&fit=crop",
     ],
     detailedDescription:
-      "Join us for an unforgettable evening of smooth jazz music under the starlit sky. Our rooftop venue offers panoramic city views while you enjoy expertly crafted cocktails and premium wines. The event features local and international jazz artists performing classic and contemporary pieces.",
+      "Escape room 33 offers a unique experience where players are locked in a themed room and have 60 minutes to get out by using logical thinking to solve puzzles.",
     duration: "3 hours",
     capacity: "150 people",
     amenities: [
@@ -43,20 +43,20 @@ const sampleVideos = [
       "Comfortable Seating",
     ],
     contactInfo: {
-      organizer: "Jazz Lounge Events",
-      phone: "+234 901 234 5678",
-      email: "events@jazzlounge.com",
-      website: "www.jazzlounge.com",
+      organizer: "Escape Room 33",
+      phone: "+234 704 700 0433 | +234 818 588 8840",
+      email: "booking@escaperoom33.com",
+      website: "www.escaperoom33.com",
     },
-    nextEvent: "December 15, 2024",
-    category: "Music & Entertainment",
+    nextEvent: "{date}",
+    category: "Team-building events",
     verified: true,
     eventId: "2F15",
     attendance: "0 registered",
     spots: "25 spots left",
     condition: "New",
     rating: "4.8",
-    reviews: "124 reviews",
+    reviews: "4 reviews",
   },
   {
     id: 2,
@@ -240,16 +240,16 @@ export default function EventDetails() {
         {/* Reasons to Book Section */}
         <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">
-            Reasons to book it from NiteOut
+            Reasons to book from NiteOut
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="flex items-center space-x-3 p-3 border rounded-lg">
               <FiShield className="w-5 h-5 text-red-500" />
-              <span className="text-sm text-gray-700">Booking returned if not suitable.</span>
+              <span className="text-sm text-gray-700">Secure payment on the platform</span>
             </div>
             <div className="flex items-center space-x-3 p-3 border rounded-lg">
-              <FiTruck className="w-5 h-5 text-red-500" />
-              <span className="text-sm text-gray-700">Doorstep delivery</span>
+              <FiDollarSign className="w-5 h-5 text-red-500" />
+              <span className="text-sm text-gray-700">Clear Refund Policy</span>
             </div>
             <div className="flex items-center space-x-3 p-3 border rounded-lg">
               <FiEye className="w-5 h-5 text-red-500" />
@@ -257,7 +257,7 @@ export default function EventDetails() {
             </div>
             <div className="flex items-center space-x-3 p-3 border rounded-lg">
               <FiAward className="w-5 h-5 text-red-500" />
-              <span className="text-sm text-gray-700">Guaranteed.</span>
+              <span className="text-sm text-gray-700">Guaranteed</span>
             </div>
           </div>
         </div>
@@ -390,7 +390,7 @@ export default function EventDetails() {
               <FiCheckCircle className="w-5 h-5 text-green-500" />
             </div>
             <div className="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
-              <span className="text-gray-700">Amenities Check</span>
+              <span className="text-gray-700">Secured Facility Check</span>
               <FiCheckCircle className="w-5 h-5 text-green-500" />
             </div>
           </div>
