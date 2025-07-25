@@ -570,11 +570,11 @@ function MainApp() {
                         </svg>
                       </button>
 
-                      <div className="flex space-x-2">
+                      <div className="flex space-x-3">
                         {currentVideo.eventImages.slice(0, 3).map((image, index) => (
                           <div
                             key={index}
-                            className="w-12 h-8 lg:w-[80px] lg:h-[32px] rounded overflow-hidden bg-gray-800"
+                            className="w-20 h-12 lg:w-[100px] lg:h-[40px] rounded-lg overflow-hidden bg-gray-800"
                           >
                             <img
                               src={image}
