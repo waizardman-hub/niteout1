@@ -33,7 +33,7 @@ const sampleVideos = [
     budget: "Low",
     availability: "Everyday",
     eventImages: [
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=100&fit=crop",
+      "https://iili.io/FvaKXaf.jpg?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1506817321469-c55d39f297aa?w=250&h=100&fit=crop",
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=250&h=100&fit=crop",
     ],
@@ -69,9 +69,11 @@ const sampleVideos = [
     budget: "Low",
     availability: "Yesterday",
     eventImages: [
-      "https://ibb.co/KxNDf8ZC?w=250&h=100&fit=crop",
-      "https://ibb.co/FLWY22ds?w=250&h=100&fit=crop",
-      "https://ibb.co/chDPpqtz?w=250&h=100&fit=crop",
+      "https://iili.io/FvaKXaf.jpg?w=250&h=100&fit=crop",
+      "https://iili.io/FvaTfPp.jpg?w=250&h=100&fit=crop",
+      "https://iili.io/FvaTFov.jpg?w=250&h=100&fit=crop",
+      "https://iili.io/vaTKVR.jpg?w=250&h=100&fit=crop",
+      "https://iili.io/FvaTBKN.jpg?w=250&h=100&fit=crop",
     ],
   },
 ];
